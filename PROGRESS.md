@@ -23,6 +23,7 @@ LIVE (Worker deployed, message-email v6, sogilex-build main 9c05a84, sogilex-sit
 the current slogan (design/og/ source, og.png?v=2); sample request emails say "Business"; Evergreen demo
 (DEMO_SLUGS in the Worker, evergreenlawn only): example banner, noindex, Reviews section + menu slot and
 [PLACEHOLDER] text removed (no made-up reviews); lazy photos after the first two, at publish time.
+Also LIVE: cigars101 is a demo too (banner + noindex on home and /shop) and is on sogilex.com/examples.
 **NEXT: own web addresses.** Owner is on Cloudflare > My Profile > API Tokens (one token there: "Sogilex publishing").
 Next owner step: Create token > Custom token "Sogilex domains", Zone sogilex.net, SSL and Certificates: Edit, then
 save its value as Supabase secret CF_DOMAINS_TOKEN (never in chat). Then "Start here" steps 2-4.
