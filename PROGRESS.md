@@ -17,6 +17,30 @@ This repo is public: no keys, user IDs or private details here.
   confidence levels); **simple, one-step-at-a-time walkthroughs** for anything the owner does by hand (they get
   overwhelmed by long lists); test before shipping; end each reply with one clear next step.
 
+## Update 2026-11-30, later (read this first, then the earlier 11-30 update below)
+
+All of this is LIVE (sogilex-build `main` at 47212ab; Supabase migrations 039, 040, 041 applied; Worker deployed).
+- **Products (Shop page) LIVE, redesigned.** The owner found v1 and v2 "extremely confusing". They approved a mockup, then
+  this edit-on-page version: build.sogilex.com/shop (shop/index.html, assets/shop.js, assets/shop.css). Any business
+  can use it, not only shirts or food. Each item: name, price, description, up to 3 photos, up to 2 option lists, sold
+  out, and its own link. Page look: accent color, light or dark, grid or list, photo shape. Button: Buy, Order, Book,
+  Get a quote or Contact us. Links can be https, mailto or tel. Up to 100 items. The public page is <name>.sogilex.net/shop,
+  served by the Worker. Shop photos are stored in the R2 bucket sogilex-shop-photos (Worker binding SHOP_PHOTOS).
+  The photo library limit is now 200 (migration 040).
+- **The held own-domains Worker version on `claude/adoring-mayer-jom4sb` must merge the live worker/sites.js first**
+  (it now has /shop, /shop-photos and /shop-logo.png). If it doesn't, deploying it would remove the Shop page.
+- **Several businesses under one sign-in (option B) LIVE.** It's in the Account menu as "Switch business"
+  (assets/switcher.js, on every Build page). Each business is still its own account. You add one with a new email, for
+  example a Gmail +name address. Other businesses' sessions are kept only in that browser. The owner tested it with a
+  +cigar account (use the email code, not a password, for new accounts).
+- **Publish fix LIVE.** Publish is blocked while Edit words or photos has unsaved changes. The button says "Save your
+  changes first". Before this, unsaved placeholder edits never reached the published site.
+- **American English LIVE.** build-site (v19) and edit-site (v6) prompts now require American spelling. Existing sites
+  keep their old spelling until the owner asks Build "Change all spelling on my site to American English". This hasn't
+  been checked with a live build yet: that's the owner's next step.
+- **Still open:** everything under "Still to do" and "Other open items" in the earlier 11-30 update. Also: the share
+  picture still has the old slogan, and the message-email "Restaurant" label is still there.
+
 ## Update 2026-11-30 (read this first, then the 11-25 update and "Start here" below)
 
 **Positioning changed (owner): sell done-for-you to ANY local business (owner's examples: a bar and grill and a small
