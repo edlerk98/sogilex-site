@@ -28,7 +28,7 @@ window.SOGILEX_SERVICES = [
     about: { href: '/posts/', text: 'How it works' },
   },
   {
-    id: 'invoices', label: 'Invoices', tag: 'Beta', title: 'Quotes & invoices',
+    id: 'invoices', label: 'Invoices', tag: 'Beta', title: 'Quotes & Invoices',
     blurb: 'Quotes and invoices with your logo and exact totals. Offer optional add-ons, turn an accepted quote into an invoice in one click, and see who still owes you.',
     make: { href: 'https://build.sogilex.com/invoices/', text: 'Make an invoice' },
     about: { href: '/invoices/', text: 'How it works' },
