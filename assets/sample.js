@@ -1,4 +1,4 @@
-// "Get a free sample menu" (homepage). Saves the request in Supabase (table sample_requests: anyone can add one,
+// "Get a free sample" (homepage): any business; a menu sample for restaurants, a website sample for everyone else. Saves the request in Supabase (table sample_requests: anyone can add one,
 // nobody can read them back through the API), and the database then emails it to hello@sogilex.com.
 (() => {
   const URL = 'https://sdltqbctuieyjlujsdhj.supabase.co/rest/v1/sample_requests';
@@ -8,6 +8,12 @@
   const status = form.querySelector('.form-status');
   const button = form.querySelector('button[type="submit"]');
   const say = (text, err) => { status.textContent = text; status.classList.toggle('err', !!err); };
+  const noteText = () => {
+    const kind = (form.elements.kind ? form.elements.kind.value.trim() : '').slice(0, 80);
+    const needs = [...form.querySelectorAll('input[name="needs"]:checked')].map((c) => c.value).join(', ');
+    const lines = [kind && `Kind of business: ${kind}`, needs && `Needs: ${needs}`, form.elements.note.value.trim()].filter(Boolean);
+    return lines.length ? lines.join('\n').slice(0, 1000) : null;
+  };
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (form.elements.website.value) return; // a bot filled the hidden field
@@ -16,14 +22,15 @@
       const el = form.elements[n];
       const bad = !v(n) || !el.checkValidity();
       el.setAttribute('aria-invalid', String(bad));
-      if (bad) { say(n === 'email' && v(n) ? 'Please check your email address.' : 'Please fill in your restaurant, your name and your email.', true); el.focus(); return; }
+      if (bad) { say(n === 'email' && v(n) ? 'Please check your email address.' : 'Please fill in your business name, your name and your email.', true); el.focus(); return; }
     }
     button.disabled = true; say('Sending…');
     try {
       const res = await fetch(URL, {
         method: 'POST',
         headers: { apikey: KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-        body: JSON.stringify({ restaurant: v('restaurant'), name: v('name'), email: v('email'), phone: v('phone') || null, note: v('note') || null }),
+        // The table has no columns for the kind of business or what they need: they lead the note (at most 1000 characters).
+        body: JSON.stringify({ restaurant: v('restaurant'), name: v('name'), email: v('email'), phone: v('phone') || null, note: noteText() }),
       });
       if (!res.ok) {
         let msg = '';

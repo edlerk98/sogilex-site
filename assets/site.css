@@ -416,3 +416,11 @@ main .label, main .crumb, main .sample-note { text-shadow: 0 0 1px var(--halo), 
   .nav-js .svc-menu { position: static; flex-basis: 100%; min-width: 0; margin: 2px 0 6px; padding: 6px; box-shadow: none; background: rgba(255, 255, 255, 0.03); }
 }
 @media (prefers-reduced-motion: reduce) { .nav-btn-icon::before, .nav-btn-icon::after { transition: none; } }
+
+/* Done-for-you plans: the restaurant price on the website plans, and the sample form's "What do you need?" boxes */
+.plan-menu { margin: 0; padding-top: 14px; border-top: 1px solid var(--border); font-size: 15px; color: var(--muted) !important; }
+.plan-menu b { color: var(--text); font-weight: 600; }
+.dfy-needs { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.dfy-needs legend { padding: 0; margin-bottom: 8px; font-weight: 600; font-size: 15px; }
+.dfy-needs label { display: inline-flex; flex-direction: row; align-items: center; gap: 8px; min-height: 44px; font-weight: 400; font-size: 15px; cursor: pointer; }
+.dfy-needs input { width: 20px; height: 20px; accent-color: var(--magenta); }
