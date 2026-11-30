@@ -27,8 +27,10 @@ All of this is LIVE (sogilex-build `main` at 47212ab; Supabase migrations 039, 0
   Get a quote or Contact us. Links can be https, mailto or tel. Up to 100 items. The public page is <name>.sogilex.net/shop,
   served by the Worker. Shop photos are stored in the R2 bucket sogilex-shop-photos (Worker binding SHOP_PHOTOS).
   The photo library limit is now 200 (migration 040).
-- **The held own-domains Worker version on `claude/adoring-mayer-jom4sb` must merge the live worker/sites.js first**
-  (it now has /shop, /shop-photos and /shop-logo.png). If it doesn't, deploying it would remove the Shop page.
+- **DONE 2026-11-30 (sogilex-build bb39cb8): `main` is merged into the own-domains branch**, so the held Worker now
+  has /shop, /shop-photos and /shop-logo.png (they run inside serveSite, at both addresses). At an own address every
+  HTML page (home, /menu, /shop) now gets its canonical/share links rewritten, not only home. 10 checks in Miniflare
+  with a mocked database. Still: before deploying, check the live Worker code == `main` (nothing shipped since 47212ab).
 - **Several businesses under one sign-in (option B) LIVE.** It's in the Account menu as "Switch business"
   (assets/switcher.js, on every Build page). Each business is still its own account. You add one with a new email, for
   example a Gmail +name address. Other businesses' sessions are kept only in that browser. The owner tested it with a
