@@ -17,6 +17,22 @@ This repo is public: no keys, user IDs or private details here.
   confidence levels); **simple, one-step-at-a-time walkthroughs** for anything the owner does by hand (they get
   overwhelmed by long lists); test before shipping; end each reply with one clear next step.
 
+## Update 2026-11-30, latest (read this first)
+
+- **Websites now link to their Shop and Menu, and show Featured items: BUILT + TESTED, NOT DEPLOYED.** Branch
+  `claude/focused-davinci-q32bw6` in sogilex-build = `main` + only this change (ship from there); also merged into
+  `claude/adoring-mayer-jom4sb`. Owner hadn't found the Shop (it's "Products" in Build's Tools menu, and sites never
+  linked to /shop). Worker adds "Menu"/"Shop" to the site's own menu bar (before Contact/Reserve) and up to 6 items
+  before the Contact section, at serve time (works on existing sites; off when the Shop goes offline). Products, Look:
+  "On your website's home page: Show 6 items / Don't show items" (look.home, no DB change). Tested in Miniflare on the
+  real cigars101/evergreenlawn/sweetannie pages. To ship (owner says "deploy it"): check live Worker == main, deploy
+  the focused-davinci Worker (keep bindings, FORM_SECRET inherit), merge it to main (the Products page change goes live
+  via GitHub Pages).
+- Decided (owner, hypothetical cigar shop): the Shop stays a catalog with links (no Sogilex checkout). Tobacco online is
+  age/shipping-restricted and card processors restrict it; items can link to the business's own Square/Stripe page.
+- Own web addresses: Sogilex does NOT sell domains (kept); done-for-you clients get the domain bought in THEIR name.
+  The $5 add-on can't be charged until Stripe is live (after the LLC).
+
 ## Update 2026-11-30, later (read this first, then the earlier 11-30 update below)
 
 All of this is LIVE (sogilex-build `main` at 47212ab; Supabase migrations 039, 040, 041 applied; Worker deployed).
