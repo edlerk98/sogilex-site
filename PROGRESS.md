@@ -1,6 +1,6 @@
 # Sogilex: where things stand
 
-Last updated 2026-11-25. **A new session should read this file first.**
+Last updated 2026-11-30. **A new session should read this file first.**
 This repo is public: no keys, user IDs or private details here.
 
 ## How to start the next session
@@ -16,6 +16,44 @@ This repo is public: no keys, user IDs or private details here.
 - Working style the owner asked for: be an advisor, not a yes-man (say when they're wrong and why, give
   confidence levels); **simple, one-step-at-a-time walkthroughs** for anything the owner does by hand (they get
   overwhelmed by long lists); test before shipping; end each reply with one clear next step.
+
+## Update 2026-11-30 (read this first, then the 11-25 update and "Start here" below)
+
+**Positioning changed (owner): sell done-for-you to ANY local business (owner's examples: a bar and grill and a small
+HVAC company), not only restaurants.** Owner first said "mostly restaurants", then corrected it; keep to "any local
+business", restaurants add a menu. Don't let homepage wording turn either kind away.
+- **Done-for-you plans (owner approved, LIVE):** Website $249 setup + $35/month; Website + marketing (4 posts + 1 flyer a
+  month) $399 + $139/month; Menu (restaurants) $149 + $25/month. With the menu the website plans are $349 + $45 and
+  $499 + $149 = the old Menu + website and All-in-one prices (menu add-on = +$100 setup, +$10/month). Unchanged for
+  restaurants. "Unlimited changes" is still a cost risk (owner decision C: cap or track minutes per client first).
+- **Self-serve shown on /plans/ (LIVE):** "After the beta: two small plans": Basics $9/$90, Do it yourself $19/$190, limits
+  copied from the live plans table. Payments are still not open. Flag to owner: DIY's 30 website changes a MONTH is low.
+- **Homepage (LIVE):** label "Websites, menus, posts and flyers for local businesses"; H1 / **slogan "Designed for you.
+  Kept up to date."**; "Looks designed. Not churned out." now heads How we design. Order: hero, 01 Done for you (plans +
+  form), 02 Do it yourself (tools), 03 How we design; "How Build works" moved to /services/. Owner hasn't confirmed the
+  slogan for social media bios yet (suggested bio: "Menus, websites and posts for restaurants..." needs the
+  any-business wording now). The share picture assets/og.png still says "Design for local businesses."
+- **Free sample form (LIVE):** one form for everyone: business name, kind of business, what they need (website, menu,
+  posts and flyers, not sure); kind + needs are written at the top of the note (no DB change). Tested end to end
+  2026-11-30: a request reaches the Sogilex inbox (hello@sogilex.com forwards to the Sogilex Gmail, not the owner's
+  personal Gmail). Follow-up: the email still labels the business name "Restaurant" (message-email function, needs a
+  deploy).
+- **Audit round (both sites LIVE):** compared ChatGPT's and Claude Duet's audits; fixes shipped: privacy says what is
+  really kept (finished pages, not descriptions or change requests; verified in code) + Turnstile; service cards in
+  static HTML (scripts/render-services.js, rerun after editing assets/services.js); share picture + Organization
+  structured data; favicon.ico; consistent wording/American spelling on both sites ("About your business", "Brand
+  color", one account line); Build header 2 rows on phones; Turnstile compact under 300px (not seen live); canonical
+  + robots on build.sogilex.com. Build already warns before publishing [BLANKS] (since 11-24).
+- **Still to do (audit):** Evergreen demo = banner + noindex for demo slugs + remove placeholders (Worker change, needs
+  "deploy it"; or owner removes the sections in Build); lazy-load photos on published sites (Worker, same deploy).
+  Owner decisions: done-for-you terms (cancellation, refunds, QR after cancel: needs LLC + lawyer), change caps and
+  turnaround, a phone number ("text us" has none), AI demo photos, Sweet Annie typo/photos (ask her), Enforce HTTPS
+  in GitHub Pages settings (owner only), Meta tracking (privacy wording + opt-out email first).
+- **Other open items:** Cloudflare move (owner step 1: add sogilex.com to Cloudflare, Free plan; then Email Routing
+  before switching nameservers at Porkbun; the session's key can't create zones). Meta pixel/CAPI waits for the move
+  and owner answers; the CAPI token was pasted in chat once, so generate a fresh one when building it.
+- **This branch is further behind `main` now.** Its held switch-over Plans page conflicts with the new live Plans page:
+  merge `main` into this branch first and keep the live plan structure.
 
 ## Update 2026-11-25 (read this first, then "Start here" below)
 
