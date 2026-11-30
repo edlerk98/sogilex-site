@@ -17,6 +17,20 @@ This repo is public: no keys, user IDs or private details here.
   confidence levels); **simple, one-step-at-a-time walkthroughs** for anything the owner does by hand (they get
   overwhelmed by long lists); test before shipping; end each reply with one clear next step.
 
+## Update 2026-11-30, own web addresses (read this first)
+
+- Owner created Cloudflare token "Sogilex domains" (zone sogilex.net only, SSL and Certificates: Edit, no expiry) and saved
+  it as Supabase secret CF_DOMAINS_TOKEN. Fallback origin domains.sogilex.net is active.
+- **DEPLOYED (owner: "deploy it"):** the own-address Worker = sogilex-build branch `claude/adoring-mayer-jom4sb`
+  worker/sites.js (includes everything on main; 68 checks), and zone route `*/*` -> sogilex-sites. Live Worker is now
+  AHEAD of main: before the next Worker deploy from main, merge this branch's worker into main first, or own addresses
+  break. Rollback copy of the previous (main) Worker: identical to sogilex-build main worker/sites.js at 43ff160.
+- No custom_domains rows yet; site_domain/domain_site answer null for anonymous visitors, so every sogilex.net site is
+  unchanged. NEXT: owner adds CNAME `demo` -> `domains.sogilex.net` at Porkbun (sogilex.com DNS); Claude connects
+  demo.sogilex.com to evergreenlawn (custom hostname + custom_domains row), checks padlock + forwarding, then removes both.
+- Then "push it to main" for the own-address parts only (Worker, Build Publish panel, 037/038, domains + billing
+  functions); the branch's held switch-over wording must NOT go to main.
+
 ## Update 2026-11-30, leftovers done (read this first)
 
 LIVE (Worker deployed, message-email v6, sogilex-build main 9c05a84, sogilex-site main eb72e53): share picture with
