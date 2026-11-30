@@ -17,6 +17,17 @@ This repo is public: no keys, user IDs or private details here.
   confidence levels); **simple, one-step-at-a-time walkthroughs** for anything the owner does by hand (they get
   overwhelmed by long lists); test before shipping; end each reply with one clear next step.
 
+## Update 2026-11-30, last (read this first)
+
+- **Shop page matches the website: LIVE** (Worker deployed, sogilex-build `main` 30866a0). With a published website,
+  /shop reuses the site's head styles, header and footer and puts the products in <main> (inheriting fonts/colors);
+  no website = old template. Editor switch is now Edit / Shop page / Home page; Look hides Background/Button color
+  when there's a website. Live online_shops: only cigars101 (owner's +cigar test account).
+- **Owner rule: keep businesses separate in everything, including tests and screenshots.** (A demo put the cigar sample
+  items on Evergreen in a LOCAL test only; owner asked why. Use each business's own kind of items.)
+- **Own-domains Worker caution:** on the own-domains branch, the own-address code rewrites `slug.sogilex.net` links in
+  HTML. matchedShop runs inside serveSite, so it's covered, but rerun the own-address checks before deploying it.
+
 ## Update 2026-11-30, end of day (read this first)
 
 LIVE now (owner said "deploy it" for the Worker and "push it to main" for the rest):
