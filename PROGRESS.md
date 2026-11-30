@@ -25,9 +25,12 @@ This repo is public: no keys, user IDs or private details here.
   worker/sites.js (includes everything on main; 68 checks), and zone route `*/*` -> sogilex-sites. Live Worker is now
   AHEAD of main: before the next Worker deploy from main, merge this branch's worker into main first, or own addresses
   break. Rollback copy of the previous (main) Worker: identical to sogilex-build main worker/sites.js at 43ff160.
-- No custom_domains rows yet; site_domain/domain_site answer null for anonymous visitors, so every sogilex.net site is
-  unchanged. NEXT: owner adds CNAME `demo` -> `domains.sogilex.net` at Porkbun (sogilex.com DNS); Claude connects
-  demo.sogilex.com to evergreenlawn (custom hostname + custom_domains row), checks padlock + forwarding, then removes both.
+- **End-to-end test PASSED 2026-11-30** with demo.sogilex.com (owner's CNAME at Porkbun -> domains.sogilex.net):
+  Cloudflare verified + issued the certificate in ~3 min; owner's phone showed Evergreen with no warning, and
+  evergreenlawn.sogilex.net forwarded to it. Test custom hostname + custom_domains row REMOVED afterwards (0 left).
+  Owner still to delete the `demo` CNAME at Porkbun. Owner's computer showed NXDOMAIN for a while (cached), phone fine.
+- NOT yet proven: the CF_DOMAINS_TOKEN secret itself (the test used the "Sogilex publishing" token because the domains
+  function refuses sogilex.com on purpose). First real check = the first real client domain through Build's Connect.
 - Then "push it to main" for the own-address parts only (Worker, Build Publish panel, 037/038, domains + billing
   functions); the branch's held switch-over wording must NOT go to main.
 
