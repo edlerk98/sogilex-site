@@ -17,6 +17,16 @@ This repo is public: no keys, user IDs or private details here.
   confidence levels); **simple, one-step-at-a-time walkthroughs** for anything the owner does by hand (they get
   overwhelmed by long lists); test before shipping; end each reply with one clear next step.
 
+## Update 2026-11-30, leftovers done (read this first)
+
+LIVE (Worker deployed, message-email v6, sogilex-build main 9c05a84, sogilex-site main eb72e53): share picture with
+the current slogan (design/og/ source, og.png?v=2); sample request emails say "Business"; Evergreen demo
+(DEMO_SLUGS in the Worker, evergreenlawn only): example banner, noindex, Reviews section + menu slot and
+[PLACEHOLDER] text removed (no made-up reviews); lazy photos after the first two, at publish time.
+**NEXT: own web addresses.** Owner is on Cloudflare > My Profile > API Tokens (one token there: "Sogilex publishing").
+Next owner step: Create token > Custom token "Sogilex domains", Zone sogilex.net, SSL and Certificates: Edit, then
+save its value as Supabase secret CF_DOMAINS_TOKEN (never in chat). Then "Start here" steps 2-4.
+
 ## Update 2026-11-30, last (read this first)
 
 - **Shop page matches the website: LIVE** (Worker deployed, sogilex-build `main` 30866a0). With a published website,
