@@ -424,3 +424,6 @@ main .label, main .crumb, main .sample-note { text-shadow: 0 0 1px var(--halo), 
 .dfy-needs legend { padding: 0; margin-bottom: 8px; font-weight: 600; font-size: 15px; }
 .dfy-needs label { display: inline-flex; flex-direction: row; align-items: center; gap: 8px; min-height: 44px; font-weight: 400; font-size: 15px; cursor: pointer; }
 .dfy-needs input { width: 20px; height: 20px; accent-color: var(--magenta); }
+.after-beta { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.after-beta h3 { margin: 0; font-family: var(--head); font-weight: 500; font-size: 22px; }
+.after-beta p { margin: 0; max-width: 44rem; }
