@@ -17,6 +17,22 @@ This repo is public: no keys, user IDs or private details here.
   confidence levels); **simple, one-step-at-a-time walkthroughs** for anything the owner does by hand (they get
   overwhelmed by long lists); test before shipping; end each reply with one clear next step.
 
+## Update 2026-11-30, end of day (read this first)
+
+LIVE now (owner said "deploy it" for the Worker and "push it to main" for the rest):
+- **Worker** (deployed; live == sogilex-build `main` worker/sites.js): websites link to their Shop/Menu by themselves
+  and show up to 6 Featured items above Contact (details in the next section).
+- **Build menu bar**: the six tools sit in the bar from 1180px wide (drop-down below that); "Products" is now
+  **"Shop"** everywhere. **sogilex.com**: Services drop-down stays open on the way down (invisible bridge over the gap,
+  desktop only); "Shop page" added to the services list.
+- **Shop editor** (owner: the empty editor was "very very boring and will not sell"): "Shop page | On your website"
+  switch, where On your website shows the owner's real published site with the Shop button and their items (042
+  my_site_html, applied); a new Shop starts with example items picked from the kind of business, borrowing the
+  website's photos, marked "Example", never put online, "Remove examples" clears them. Owner's ask "do 1 and 2".
+- The own-domains branch (`claude/adoring-mayer-jom4sb`, sogilex-build) has `main` merged in again (no conflicts).
+- Owner hasn't tried the Shop live yet. Next: owner opens Build > Shop on the +cigar account, makes one example their
+  own, presses Put online, and checks cigars101.sogilex.net.
+
 ## Update 2026-11-30, latest (read this first)
 
 - **Websites now link to their Shop and Menu, and show Featured items: BUILT + TESTED, NOT DEPLOYED.** Branch
