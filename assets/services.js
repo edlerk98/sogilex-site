@@ -10,6 +10,11 @@ window.SOGILEX_SERVICES = [
     about: { href: '/examples/', text: 'See examples' },
   },
   {
+    id: 'shop', label: 'Shop', tag: 'Beta', title: 'Shop page',
+    blurb: 'Show what you sell, products or services, with photos, prices and options. Your website gets a Shop button and a few of your items by itself. Buttons go to your store, booking page, email or phone.',
+    make: { href: 'https://build.sogilex.com/shop/', text: 'Set up a shop' },
+  },
+  {
     id: 'menus', label: 'Menus', tag: 'Beta', title: 'Restaurant menus',
     blurb: 'Type your dishes and prices once, or read them from a photo. Print it, put it online behind a QR code, and change prices any time.',
     make: { href: 'https://build.sogilex.com/menus/', text: 'Make a menu' },

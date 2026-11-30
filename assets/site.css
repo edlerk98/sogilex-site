@@ -263,7 +263,10 @@ img, svg { display: block; }
 .svc-menu { display: none; position: absolute; top: calc(100% + 12px); left: -16px; z-index: 20; min-width: 270px; padding: 10px; border-radius: 16px;
   border: 1px solid var(--border); background: #1A1022; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); flex-direction: column; gap: 2px; }
 .nav-services.open .svc-menu { display: flex; }
-@media (hover: hover) and (min-width: 861px) { .nav-services:hover .svc-menu, .nav-services:focus-within .svc-menu { display: flex; } }
+/* An invisible bridge over the 12px gap between "Services" and its list, so moving the mouse down to the list doesn't
+   leave the hover area and close it (owner: "It goes away when you hover over services"). */
+@media (hover: hover) and (min-width: 861px) { .nav-services:hover .svc-menu, .nav-services:focus-within .svc-menu { display: flex; }
+  .svc-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; } }
 .svc-menu a { text-decoration: none; }
 .svc-item { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 12px; border-radius: 10px; color: var(--text) !important; }
 .svc-item:hover { background: rgba(255, 154, 77, 0.1); }
