@@ -430,3 +430,4 @@ main .label, main .crumb, main .sample-note { text-shadow: 0 0 1px var(--halo), 
 .after-beta { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
 .after-beta h3 { margin: 0; font-family: var(--head); font-weight: 500; font-size: 22px; }
 .after-beta p { margin: 0; max-width: 44rem; }
+.example-how li { overflow-wrap: anywhere; } /* long addresses like sweetanniephotography.sogilex.net wrap on 320px phones */

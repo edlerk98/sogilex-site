@@ -6,7 +6,7 @@ window.SOGILEX_SERVICES = [
   {
     id: 'build', label: 'Build', tag: 'Beta', title: 'Websites',
     blurb: 'Describe your business in a few sentences. Get a one-page site you can change by asking or by clicking the words, publish, and keep.',
-    make: { href: 'https://build.sogilex.com/', text: 'Open Build' },
+    make: { href: 'https://build.sogilex.com/', text: 'Start creating' },
     about: { href: '/examples/', text: 'See examples' },
   },
   {
