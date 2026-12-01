@@ -389,6 +389,7 @@ img, svg { display: block; }
 .about-hero .wrap { min-height: 460px; }
 .story { max-width: 46rem; padding: clamp(24px, 4vw, 40px); border-radius: 22px; display: flex; flex-direction: column; gap: 14px; }
 .story p { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.65; }
+.story .story-sign { color: var(--text); font-weight: 600; font-size: 15px; }
 .team { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; }
 .person { padding: 28px; border-radius: 20px; display: flex; flex-direction: column; gap: 18px; }
 .person-top { display: flex; align-items: center; gap: 18px; }
