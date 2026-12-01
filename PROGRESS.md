@@ -17,6 +17,20 @@ This repo is public: no keys, user IDs or private details here.
   confidence levels); **simple, one-step-at-a-time walkthroughs** for anything the owner does by hand (they get
   overwhelmed by long lists); test before shipping; end each reply with one clear next step.
 
+## Update 2026-12-01, remediation brief (read this first)
+
+Owner shared "Sogilex 100-Point Remediation Brief" (an outside review). Ledger: design/remediation-ledger-2026-12-01.md
+on branch claude/focused-davinci-q32bw6 of sogilex-site (and in the session). Environment "Sogilex" now allows the live
+hosts (sogilex.com, www, build, sogilex.net + 3 demo sites, the Supabase host, challenges.cloudflare.com) so sessions
+can verify production. Findings: live == main byte for byte (no caching issue). LIVE now (fc3d059 / ce0d995, verified
+in production 21:25 UTC): Pricing / Start creating / Quotes & Invoices labels (owner yes), menus PDF only (owner: PDF
+only, printing not included), "Couldn't load your Sogilex tools" instead of "being set up" / silent dead ends,
+Examples 320px overflow fixed. Security: RLS on all 25 tables, cross-account read/write test = 0 rows, advisors OK.
+Next: live workflow tests with a test account (owner OK'd reading sign-in codes via Gmail), invoice math, a11y,
+Lighthouse, backups/account deletion; "See plans" button -> "See pricing". Owner decisions open: headline, change
+caps (C), free sample scope, LLC/legal, 5-user test. sogilex-site adoring-mayer branch: merging main conflicts (old
+switch-over Plans page + About draft); resolve when the About page ships.
+
 ## Update 2026-12-01 (read this first)
 
 - Porkbun `demo` test record deleted by the owner. Own web address panel on main (d69f628).
