@@ -34,6 +34,8 @@ This repo is public: no keys, user IDs or private details here.
   photos (default, own shape, no crop) / Fill; Size = Auto (fills free space, default) / S / M / L; Where = above /
   below the headline / at the bottom; Arrange by count. 27 checks. Not done: "Celebration" kind; design-only chat;
   free dragging of each photo (advised against: Canva territory, breaks "always fits the page").
+- **Menus photos LIVE** (Worker deployed + main 24526ad): whole photos default / Fill a strip; Adjust (zoom, focus) for
+  the top photo and each section photo; shape r saved per photo so the online menu keeps it whole. main == live Worker.
 - Branch hygiene: build work goes on `claude/focused-davinci-q32bw6` (= main + new work); `claude/adoring-mayer-jom4sb`
   only holds the launch wording + About draft and gets main merged in after each push.
 - About page (draft, branch only): Keagan's story, area, role and fun facts filled. Waiting: Keagan's photo, Blake's
