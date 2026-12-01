@@ -31,8 +31,9 @@ This repo is public: no keys, user IDs or private details here.
   Owner still to delete the `demo` CNAME at Porkbun. Owner's computer showed NXDOMAIN for a while (cached), phone fine.
 - NOT yet proven: the CF_DOMAINS_TOKEN secret itself (the test used the "Sogilex publishing" token because the domains
   function refuses sogilex.com on purpose). First real check = the first real client domain through Build's Connect.
-- Then "push it to main" for the own-address parts only (Worker, Build Publish panel, 037/038, domains + billing
-  functions); the branch's held switch-over wording must NOT go to main.
+- **READY, waiting for owner's "push it to main":** sogilex-build `claude/focused-davinci-q32bw6` = main + ONLY the
+  own-address parts (Build panel, worker == live, 037/038, domains + billing functions). 12 browser checks. Held
+  launch wording stays on `claude/adoring-mayer-jom4sb`. Pushing it makes main == live Worker again.
 
 ## Update 2026-11-30, leftovers done (read this first)
 
