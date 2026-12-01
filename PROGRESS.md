@@ -30,6 +30,12 @@ This repo is public: no keys, user IDs or private details here.
   daughter's birthday flyer). Arrangement by count (1 big / 2 side by side / 3 big+two / 4 grid). Old `photo` converts;
   `photos` [{id,zoom,x,y}] saved. 15 browser checks. Not done (owner's list): a "Celebration or party" kind with happier
   looks; a design-only chat ("make photos bigger"), never rewriting the words (keeps the "exactly what you gave us" promise).
+- **Flyer/Post photos round 2 on main** (owner: pictures "still look cut off", wants top/middle/bottom): Show = Whole
+  photos (default, own shape, no crop) / Fill; Size = Auto (fills free space, default) / S / M / L; Where = above /
+  below the headline / at the bottom; Arrange by count. 27 checks. Not done: "Celebration" kind; design-only chat;
+  free dragging of each photo (advised against: Canva territory, breaks "always fits the page").
+- Branch hygiene: build work goes on `claude/focused-davinci-q32bw6` (= main + new work); `claude/adoring-mayer-jom4sb`
+  only holds the launch wording + About draft and gets main merged in after each push.
 - About page (draft, branch only): Keagan's story, area, role and fun facts filled. Waiting: Keagan's photo, Blake's
   form (owner has Sogilex-Team-Profile.pdf) + photo. Owner chose to wait for Blake before going live.
 - Extra empty account edlerk98+cigars101@gmail.com (owner's typo) still exists; delete only if the owner asks.
