@@ -26,6 +26,12 @@ This repo is public: no keys, user IDs or private details here.
   email showed "no account"; no account was created). Was not verified against the live auth
   service (CAPTCHA enforced): the check accepts error_code otp_disabled or "Signups not allowed". Owner to try a
   made-up email once; if it says "We sent a code" instead, revert assets/sogilex-auth.js on main.
+- **Flyers/Posts: up to 4 photos, each with zoom + drag "choose what shows" — on main 421957f** (owner, making his
+  daughter's birthday flyer). Arrangement by count (1 big / 2 side by side / 3 big+two / 4 grid). Old `photo` converts;
+  `photos` [{id,zoom,x,y}] saved. 15 browser checks. Not done (owner's list): a "Celebration or party" kind with happier
+  looks; a design-only chat ("make photos bigger"), never rewriting the words (keeps the "exactly what you gave us" promise).
+- About page (draft, branch only): Keagan's story, area, role and fun facts filled. Waiting: Keagan's photo, Blake's
+  form (owner has Sogilex-Team-Profile.pdf) + photo. Owner chose to wait for Blake before going live.
 - Extra empty account edlerk98+cigars101@gmail.com (owner's typo) still exists; delete only if the owner asks.
 
 ## Update 2026-11-30, own web addresses (read this first)
