@@ -22,7 +22,8 @@ This repo is public: no keys, user IDs or private details here.
 - Porkbun `demo` test record deleted by the owner. Own web address panel on main (d69f628).
 - **Sign-in typo guard on main** (owner: "push it to main"): email-code sign-in asks with shouldCreateUser:false; an
   unknown email shows "We don't have a Sogilex account for <email>. Is it spelled right?" + "Yes, create my account"
-  (fresh Turnstile answer) or "Change the email". 11 browser checks with stubs. NOT verified against the live auth
+  (fresh Turnstile answer) or "Change the email". 11 browser checks with stubs. VERIFIED LIVE 12-01 by the owner (made-up
+  email showed "no account"; no account was created). Was not verified against the live auth
   service (CAPTCHA enforced): the check accepts error_code otp_disabled or "Signups not allowed". Owner to try a
   made-up email once; if it says "We sent a code" instead, revert assets/sogilex-auth.js on main.
 - Extra empty account edlerk98+cigars101@gmail.com (owner's typo) still exists; delete only if the owner asks.
