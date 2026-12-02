@@ -1,6 +1,6 @@
 # Sogilex: where things stand
 
-Last updated 2026-11-30. **A new session should read this file first.**
+Last updated 2026-12-02. **A new session should read this file first.**
 This repo is public: no keys, user IDs or private details here.
 
 ## How to start the next session
@@ -16,6 +16,46 @@ This repo is public: no keys, user IDs or private details here.
 - Working style the owner asked for: be an advisor, not a yes-man (say when they're wrong and why, give
   confidence levels); **simple, one-step-at-a-time walkthroughs** for anything the owner does by hand (they get
   overwhelmed by long lists); test before shipping; end each reply with one clear next step.
+
+## Update 2026-12-02, end of session (read this first; then the sections below, newest first)
+
+**Where we stopped.** All work is pushed; `main` == live in both repos (sogilex.com 415372c->fc3d059 line, build
+ce0d995) and the live Worker == sogilex-build main worker/sites.js. Work branch for new changes in BOTH repos:
+`claude/focused-davinci-q32bw6` (= main + new work). This branch (`claude/adoring-mayer-jom4sb`) holds only this note,
+the About draft and the launch-day wording; in sogilex-site, merging main into it CONFLICTS (old switch-over Plans
+page): resolve only when the About page ships.
+
+**Waiting on the owner (one at a time):**
+1. **Phone checklist** (design/phone-checklist-2026-12-02.md on the work branch of sogilex-site; 19 steps, test account
+   edlerk98+phonetest@gmail.com, business "Test Bakery", site name testbakery-phone). Owner reports "all passed" or
+   failing step numbers. Then: fix failures, delete the test account + its data (ask first), mark P0-04 done in the
+   ledger. Quote check in step 15: 2 x $45 at 8.875% = $90.00 + $7.99 = $97.99.
+2. **Customer conversations (owner's doubt, 12-02):** he saw many "we build websites from scratch" ads and wondered if
+   Sogilex is the wrong approach. Advice given (~70% confident): approach is fine; "from scratch" is ad language; the
+   real risk is zero paying customers, not the build method. Next step agreed in principle: owner names 5 local
+   businesses to talk to; Claude drafts a short non-salesy message + 5 questions. Messaging ideas: "custom-designed
+   for your business" (true for done-for-you; never claim "hand-coded"), "Most web designers build it and leave. We
+   build it and keep it up to date, for a monthly price instead of thousands up front."
+3. **Custom "from scratch" requests:** advice: don't advertise; quote case by case with fixed scope, build with Claude
+   Code, host separately (e.g. Cloudflare Pages), put on the monthly upkeep plan; research St. Louis agency/freelance
+   prices before quoting (no reliable numbers yet). If 2-3 requests want multiple pages, add multi-page sites to Build
+   (biggest likely Build upgrade; today Build + the Worker serve one page per business).
+4. Still open from before: About page (Keagan's photo; Blake's form = design/team-profile/Sogilex-Team-Profile.pdf,
+   owner chose to wait for Blake), headline decision, change caps (C), free-sample scope, LLC/legal, 5-user test,
+   Search Console access, Cloudflare's managed robots.txt (blocks AI-training bots on all customer sites; mention in
+   privacy/terms?).
+
+**Done 12-01/12-02 (all live, verified in production):** flyer/post photos (up to 4, whole photos default, Auto/S/M/L
+size, above/below/bottom, arrangements, zoom+drag); Menus photos (whole/fill, Adjust, online menu keeps shapes);
+sign-in typo guard (verified live by owner); own-address panel; remediation round 1 (labels Pricing / Start creating /
+Quotes & Invoices; PDF-only menus; "Couldn't load your Sogilex tools" instead of dead ends; Examples 320px); security:
+RLS on 25 tables, cross-account read/write = 0 rows; live DB tests 31/31 (rolled back, nothing saved). Small leftover:
+homepage button "See plans" -> "See pricing". Ledger: design/remediation-ledger-2026-12-01.md (sogilex-site work branch).
+
+**Testing notes for the next session:** the environment "Sogilex" allows the live hosts, so production can be checked
+directly. Sign-in is protected by Cloudflare Turnstile: do NOT try to automate past it; use rolled-back SQL as a
+throwaway user (pattern in the ledger) or the owner's phone. Keep businesses separate in all tests and screenshots
+(Cigars 101 = cigars, Evergreen = lawn; never mix).
 
 ## Update 2026-12-01, remediation brief (read this first)
 
