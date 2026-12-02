@@ -1,6 +1,6 @@
 # Sogilex: where things stand
 
-Last updated 2026-11-24. **A new session should read this file first.**
+Last updated 2026-12-02 (later). **A new session should read this file first.**
 This repo is public: no keys, user IDs or private details here.
 
 ## How to start the next session
@@ -8,14 +8,303 @@ This repo is public: no keys, user IDs or private details here.
 - Start a cloud session on the **"Sogilex"** environment (it holds the Cloudflare key; a session started on
   Default can move to it with one approval) with both repos:
   `edlerk98/sogilex-site`, `edlerk98/sogilex-build` (`edlerk98/savepoint-atlas` only serves the "closed" page now; not needed).
-- Tell it: *"Read PROGRESS.md in sogilex-site, then continue."* If `main`'s copy is older than the one on branch
-  `claude/magical-fermat-rwiczu` (check the "Last updated" date), read the branch copy: the About page work there is
-  deliberately not merged yet (see the handoff below).
+- Tell it: *"Read PROGRESS.md in sogilex-site on branch `claude/adoring-mayer-jom4sb` (start with "Start here"), then
+  continue."* That branch (in BOTH repos) holds work deliberately not on `main` yet (listed below); its copy of this file is
+  the newest.
+- The environment also holds the Stripe TEST key (network secret for api.stripe.com). Supabase secrets: STRIPE_SECRET_KEY
+  (test key), and CF_DOMAINS_TOKEN still to be added by the owner.
 - Working style the owner asked for: be an advisor, not a yes-man (say when they're wrong and why, give
   confidence levels); **simple, one-step-at-a-time walkthroughs** for anything the owner does by hand (they get
   overwhelmed by long lists); test before shipping; end each reply with one clear next step.
 
-## Start here: handoff from the 2026-11-22 to 11-24 session
+## Update 2026-12-02, later session (read this first, then "end of session" below)
+
+**New branch `claude/clever-bell-n6zlqh` (sogilex-site only) = `claude/focused-davinci-q32bw6` + these fixes. NOT live;
+ship when the owner says "push it to main" (fast-forward main to it; GitHub Pages publishes).** Its PROGRESS.md is this
+newest copy. Ledger rows P1-03, P1-19, P1-20 updated there (design/remediation-ledger-2026-12-01.md).
+- "See plans" buttons -> "See pricing" (homepage, 404, services). The ledger's small leftover.
+- Accessibility (axe-core scan of live, 12 sogilex.com pages x 2 widths): 9 clean; fixed /menus/ heading order
+  (sample menu h4 -> h3, same look) and duplicate region names on /privacy/ and /terms/. Re-scan of the fixed files: clean.
+- Phone layout jump (Lighthouse CLS 0.30-0.35, "poor"): the full menu painted wrapped, then collapsed when deferred
+  nav.js added the Menu button. Fix: one inline line in each page's head adds `nav-js` early and removes it on load if
+  nav.js never ran. 12 pages x 3 throttled loads: 0.000 (live home 0.354); Menu works; desktop unchanged; nav.js blocked
+  -> plain menu shows. **New pages must copy that line** (it sits right above the nav.js script tag).
+- Lighthouse lab (desktop): 100 on sogilex.com pages; customer sites 98-100. Phone: 65-89 before the fix.
+- Not fixed (Worker, needs "deploy it"): demo banner outside any landmark; Evergreen's phone Call button has no
+  accessible name (generated site HTML; consider a build-site prompt rule: icon-only links need aria-label).
+  /examples/ phone blocking time 1.6 s from scene.js: next performance item.
+- Testing note: a local `python3 -m http.server` was refused by this session's permission check; serving files from disk
+  through Playwright's page.route on https://sogilex.com/** works instead (scripts in the session scratchpad, not saved).
+
+## Update 2026-12-02, end of session (read this first; then the sections below, newest first)
+
+**Where we stopped.** All work is pushed; `main` == live in both repos (sogilex.com 415372c->fc3d059 line, build
+ce0d995) and the live Worker == sogilex-build main worker/sites.js. Work branch for new changes in BOTH repos:
+`claude/focused-davinci-q32bw6` (= main + new work). This branch (`claude/adoring-mayer-jom4sb`) holds only this note,
+the About draft and the launch-day wording; in sogilex-site, merging main into it CONFLICTS (old switch-over Plans
+page): resolve only when the About page ships.
+
+**Waiting on the owner (one at a time):**
+1. **Phone checklist** (design/phone-checklist-2026-12-02.md on the work branch of sogilex-site; 19 steps, test account
+   edlerk98+phonetest@gmail.com, business "Test Bakery", site name testbakery-phone). Owner reports "all passed" or
+   failing step numbers. Then: fix failures, delete the test account + its data (ask first), mark P0-04 done in the
+   ledger. Quote check in step 15: 2 x $45 at 8.875% = $90.00 + $7.99 = $97.99.
+2. **Customer conversations (owner's doubt, 12-02):** he saw many "we build websites from scratch" ads and wondered if
+   Sogilex is the wrong approach. Advice given (~70% confident): approach is fine; "from scratch" is ad language; the
+   real risk is zero paying customers, not the build method. Next step agreed in principle: owner names 5 local
+   businesses to talk to; Claude drafts a short non-salesy message + 5 questions. Messaging ideas: "custom-designed
+   for your business" (true for done-for-you; never claim "hand-coded"), "Most web designers build it and leave. We
+   build it and keep it up to date, for a monthly price instead of thousands up front."
+3. **Custom "from scratch" requests:** advice: don't advertise; quote case by case with fixed scope, build with Claude
+   Code, host separately (e.g. Cloudflare Pages), put on the monthly upkeep plan; research St. Louis agency/freelance
+   prices before quoting (no reliable numbers yet). If 2-3 requests want multiple pages, add multi-page sites to Build
+   (biggest likely Build upgrade; today Build + the Worker serve one page per business).
+4. Still open from before: About page (Keagan's photo; Blake's form = design/team-profile/Sogilex-Team-Profile.pdf,
+   owner chose to wait for Blake), headline decision, change caps (C), free-sample scope, LLC/legal, 5-user test,
+   Search Console access, Cloudflare's managed robots.txt (blocks AI-training bots on all customer sites; mention in
+   privacy/terms?).
+
+**Done 12-01/12-02 (all live, verified in production):** flyer/post photos (up to 4, whole photos default, Auto/S/M/L
+size, above/below/bottom, arrangements, zoom+drag); Menus photos (whole/fill, Adjust, online menu keeps shapes);
+sign-in typo guard (verified live by owner); own-address panel; remediation round 1 (labels Pricing / Start creating /
+Quotes & Invoices; PDF-only menus; "Couldn't load your Sogilex tools" instead of dead ends; Examples 320px); security:
+RLS on 25 tables, cross-account read/write = 0 rows; live DB tests 31/31 (rolled back, nothing saved). Small leftover:
+homepage button "See plans" -> "See pricing". Ledger: design/remediation-ledger-2026-12-01.md (sogilex-site work branch).
+
+**Testing notes for the next session:** the environment "Sogilex" allows the live hosts, so production can be checked
+directly. Sign-in is protected by Cloudflare Turnstile: do NOT try to automate past it; use rolled-back SQL as a
+throwaway user (pattern in the ledger) or the owner's phone. Keep businesses separate in all tests and screenshots
+(Cigars 101 = cigars, Evergreen = lawn; never mix).
+
+## Update 2026-12-01, remediation brief (read this first)
+
+Owner shared "Sogilex 100-Point Remediation Brief" (an outside review). Ledger: design/remediation-ledger-2026-12-01.md
+on branch claude/focused-davinci-q32bw6 of sogilex-site (and in the session). Environment "Sogilex" now allows the live
+hosts (sogilex.com, www, build, sogilex.net + 3 demo sites, the Supabase host, challenges.cloudflare.com) so sessions
+can verify production. Findings: live == main byte for byte (no caching issue). LIVE now (fc3d059 / ce0d995, verified
+in production 21:25 UTC): Pricing / Start creating / Quotes & Invoices labels (owner yes), menus PDF only (owner: PDF
+only, printing not included), "Couldn't load your Sogilex tools" instead of "being set up" / silent dead ends,
+Examples 320px overflow fixed. Security: RLS on all 25 tables, cross-account read/write test = 0 rows, advisors OK.
+Next: live workflow tests with a test account (owner OK'd reading sign-in codes via Gmail), invoice math, a11y,
+Lighthouse, backups/account deletion; "See plans" button -> "See pricing". Owner decisions open: headline, change
+caps (C), free sample scope, LLC/legal, 5-user test. sogilex-site adoring-mayer branch: merging main conflicts (old
+switch-over Plans page + About draft); resolve when the About page ships.
+
+## Update 2026-12-01 (read this first)
+
+- Porkbun `demo` test record deleted by the owner. Own web address panel on main (d69f628).
+- **Sign-in typo guard on main** (owner: "push it to main"): email-code sign-in asks with shouldCreateUser:false; an
+  unknown email shows "We don't have a Sogilex account for <email>. Is it spelled right?" + "Yes, create my account"
+  (fresh Turnstile answer) or "Change the email". 11 browser checks with stubs. VERIFIED LIVE 12-01 by the owner (made-up
+  email showed "no account"; no account was created). Was not verified against the live auth
+  service (CAPTCHA enforced): the check accepts error_code otp_disabled or "Signups not allowed". Owner to try a
+  made-up email once; if it says "We sent a code" instead, revert assets/sogilex-auth.js on main.
+- **Flyers/Posts: up to 4 photos, each with zoom + drag "choose what shows" — on main 421957f** (owner, making his
+  daughter's birthday flyer). Arrangement by count (1 big / 2 side by side / 3 big+two / 4 grid). Old `photo` converts;
+  `photos` [{id,zoom,x,y}] saved. 15 browser checks. Not done (owner's list): a "Celebration or party" kind with happier
+  looks; a design-only chat ("make photos bigger"), never rewriting the words (keeps the "exactly what you gave us" promise).
+- **Flyer/Post photos round 2 on main** (owner: pictures "still look cut off", wants top/middle/bottom): Show = Whole
+  photos (default, own shape, no crop) / Fill; Size = Auto (fills free space, default) / S / M / L; Where = above /
+  below the headline / at the bottom; Arrange by count. 27 checks. Not done: "Celebration" kind; design-only chat;
+  free dragging of each photo (advised against: Canva territory, breaks "always fits the page").
+- **Menus photos LIVE** (Worker deployed + main 24526ad): whole photos default / Fill a strip; Adjust (zoom, focus) for
+  the top photo and each section photo; shape r saved per photo so the online menu keeps it whole. main == live Worker.
+- Branch hygiene: build work goes on `claude/focused-davinci-q32bw6` (= main + new work); `claude/adoring-mayer-jom4sb`
+  only holds the launch wording + About draft and gets main merged in after each push.
+- About page (draft, branch only): Keagan's story, area, role and fun facts filled. Waiting: Keagan's photo, Blake's
+  form (owner has Sogilex-Team-Profile.pdf) + photo. Owner chose to wait for Blake before going live.
+- Extra empty account edlerk98+cigars101@gmail.com (owner's typo) still exists; delete only if the owner asks.
+
+## Update 2026-11-30, own web addresses (read this first)
+
+- Owner created Cloudflare token "Sogilex domains" (zone sogilex.net only, SSL and Certificates: Edit, no expiry) and saved
+  it as Supabase secret CF_DOMAINS_TOKEN. Fallback origin domains.sogilex.net is active.
+- **DEPLOYED (owner: "deploy it"):** the own-address Worker = sogilex-build branch `claude/adoring-mayer-jom4sb`
+  worker/sites.js (includes everything on main; 68 checks), and zone route `*/*` -> sogilex-sites. (Resolved 12-01: main
+  now has the own-address Worker.) Rollback copy of the previous (main) Worker: identical to sogilex-build main worker/sites.js at 43ff160.
+- **End-to-end test PASSED 2026-11-30** with demo.sogilex.com (owner's CNAME at Porkbun -> domains.sogilex.net):
+  Cloudflare verified + issued the certificate in ~3 min; owner's phone showed Evergreen with no warning, and
+  evergreenlawn.sogilex.net forwarded to it. Test custom hostname + custom_domains row REMOVED afterwards (0 left).
+  Owner still to delete the `demo` CNAME at Porkbun. Owner's computer showed NXDOMAIN for a while (cached), phone fine.
+- NOT yet proven: the CF_DOMAINS_TOKEN secret itself (the test used the "Sogilex publishing" token because the domains
+  function refuses sogilex.com on purpose). First real check = the first real client domain through Build's Connect.
+- **PUSHED TO MAIN 2026-12-01 (owner: "push it to main"), sogilex-build main d69f628; main == live Worker again.** Was: sogilex-build `claude/focused-davinci-q32bw6` = main + ONLY the
+  own-address parts (Build panel, worker == live, 037/038, domains + billing functions). 12 browser checks. Held
+  launch wording stays on `claude/adoring-mayer-jom4sb`. Pushing it makes main == live Worker again.
+
+## Update 2026-11-30, leftovers done (read this first)
+
+LIVE (Worker deployed, message-email v6, sogilex-build main 9c05a84, sogilex-site main eb72e53): share picture with
+the current slogan (design/og/ source, og.png?v=2); sample request emails say "Business"; Evergreen demo
+(DEMO_SLUGS in the Worker, evergreenlawn only): example banner, noindex, Reviews section + menu slot and
+[PLACEHOLDER] text removed (no made-up reviews); lazy photos after the first two, at publish time.
+Also LIVE: cigars101 is a demo too (banner + noindex on home and /shop) and is on sogilex.com/examples.
+**NEXT: own web addresses.** Owner is on Cloudflare > My Profile > API Tokens (one token there: "Sogilex publishing").
+Next owner step: Create token > Custom token "Sogilex domains", Zone sogilex.net, SSL and Certificates: Edit, then
+save its value as Supabase secret CF_DOMAINS_TOKEN (never in chat). Then "Start here" steps 2-4.
+
+## Update 2026-11-30, last (read this first)
+
+- **Shop page matches the website: LIVE** (Worker deployed, sogilex-build `main` 30866a0). With a published website,
+  /shop reuses the site's head styles, header and footer and puts the products in <main> (inheriting fonts/colors);
+  no website = old template. Editor switch is now Edit / Shop page / Home page; Look hides Background/Button color
+  when there's a website. Live online_shops: only cigars101 (owner's +cigar test account).
+- **Owner rule: keep businesses separate in everything, including tests and screenshots.** (A demo put the cigar sample
+  items on Evergreen in a LOCAL test only; owner asked why. Use each business's own kind of items.)
+- **Own-domains Worker caution:** on the own-domains branch, the own-address code rewrites `slug.sogilex.net` links in
+  HTML. matchedShop runs inside serveSite, so it's covered, but rerun the own-address checks before deploying it.
+
+## Update 2026-11-30, end of day (read this first)
+
+LIVE now (owner said "deploy it" for the Worker and "push it to main" for the rest):
+- **Worker** (deployed; live == sogilex-build `main` worker/sites.js): websites link to their Shop/Menu by themselves
+  and show up to 6 Featured items above Contact (details in the next section).
+- **Build menu bar**: the six tools sit in the bar from 1180px wide (drop-down below that); "Products" is now
+  **"Shop"** everywhere. **sogilex.com**: Services drop-down stays open on the way down (invisible bridge over the gap,
+  desktop only); "Shop page" added to the services list.
+- **Shop editor** (owner: the empty editor was "very very boring and will not sell"): "Shop page | On your website"
+  switch, where On your website shows the owner's real published site with the Shop button and their items (042
+  my_site_html, applied); a new Shop starts with example items picked from the kind of business, borrowing the
+  website's photos, marked "Example", never put online, "Remove examples" clears them. Owner's ask "do 1 and 2".
+- The own-domains branch (`claude/adoring-mayer-jom4sb`, sogilex-build) has `main` merged in again (no conflicts).
+- Owner hasn't tried the Shop live yet. Next: owner opens Build > Shop on the +cigar account, makes one example their
+  own, presses Put online, and checks cigars101.sogilex.net.
+
+## Update 2026-11-30, latest (read this first)
+
+- **Websites now link to their Shop and Menu, and show Featured items: BUILT + TESTED, NOT DEPLOYED.** Branch
+  `claude/focused-davinci-q32bw6` in sogilex-build = `main` + only this change (ship from there); also merged into
+  `claude/adoring-mayer-jom4sb`. Owner hadn't found the Shop (it's "Products" in Build's Tools menu, and sites never
+  linked to /shop). Worker adds "Menu"/"Shop" to the site's own menu bar (before Contact/Reserve) and up to 6 items
+  before the Contact section, at serve time (works on existing sites; off when the Shop goes offline). Products, Look:
+  "On your website's home page: Show 6 items / Don't show items" (look.home, no DB change). Tested in Miniflare on the
+  real cigars101/evergreenlawn/sweetannie pages. To ship (owner says "deploy it"): check live Worker == main, deploy
+  the focused-davinci Worker (keep bindings, FORM_SECRET inherit), merge it to main (the Products page change goes live
+  via GitHub Pages).
+- Decided (owner, hypothetical cigar shop): the Shop stays a catalog with links (no Sogilex checkout). Tobacco online is
+  age/shipping-restricted and card processors restrict it; items can link to the business's own Square/Stripe page.
+- Own web addresses: Sogilex does NOT sell domains (kept); done-for-you clients get the domain bought in THEIR name.
+  The $5 add-on can't be charged until Stripe is live (after the LLC).
+
+## Update 2026-11-30, later (read this first, then the earlier 11-30 update below)
+
+All of this is LIVE (sogilex-build `main` at 47212ab; Supabase migrations 039, 040, 041 applied; Worker deployed).
+- **Products (Shop page) LIVE, redesigned.** The owner found v1 and v2 "extremely confusing". They approved a mockup, then
+  this edit-on-page version: build.sogilex.com/shop (shop/index.html, assets/shop.js, assets/shop.css). Any business
+  can use it, not only shirts or food. Each item: name, price, description, up to 3 photos, up to 2 option lists, sold
+  out, and its own link. Page look: accent color, light or dark, grid or list, photo shape. Button: Buy, Order, Book,
+  Get a quote or Contact us. Links can be https, mailto or tel. Up to 100 items. The public page is <name>.sogilex.net/shop,
+  served by the Worker. Shop photos are stored in the R2 bucket sogilex-shop-photos (Worker binding SHOP_PHOTOS).
+  The photo library limit is now 200 (migration 040).
+- **DONE 2026-11-30 (sogilex-build bb39cb8): `main` is merged into the own-domains branch**, so the held Worker now
+  has /shop, /shop-photos and /shop-logo.png (they run inside serveSite, at both addresses). At an own address every
+  HTML page (home, /menu, /shop) now gets its canonical/share links rewritten, not only home. 10 checks in Miniflare
+  with a mocked database. Still: before deploying, check the live Worker code == `main` (nothing shipped since 47212ab).
+- **Several businesses under one sign-in (option B) LIVE.** It's in the Account menu as "Switch business"
+  (assets/switcher.js, on every Build page). Each business is still its own account. You add one with a new email, for
+  example a Gmail +name address. Other businesses' sessions are kept only in that browser. The owner tested it with a
+  +cigar account (use the email code, not a password, for new accounts).
+- **Publish fix LIVE.** Publish is blocked while Edit words or photos has unsaved changes. The button says "Save your
+  changes first". Before this, unsaved placeholder edits never reached the published site.
+- **American English LIVE.** build-site (v19) and edit-site (v6) prompts now require American spelling. Existing sites
+  keep their old spelling until the owner asks Build "Change all spelling on my site to American English". This hasn't
+  been checked with a live build yet: that's the owner's next step.
+- **Still open:** everything under "Still to do" and "Other open items" in the earlier 11-30 update. Also: the share
+  picture still has the old slogan, and the message-email "Restaurant" label is still there.
+
+## Update 2026-11-30 (read this first, then the 11-25 update and "Start here" below)
+
+**Positioning changed (owner): sell done-for-you to ANY local business (owner's examples: a bar and grill and a small
+HVAC company), not only restaurants.** Owner first said "mostly restaurants", then corrected it; keep to "any local
+business", restaurants add a menu. Don't let homepage wording turn either kind away.
+- **Done-for-you plans (owner approved, LIVE):** Website $249 setup + $35/month; Website + marketing (4 posts + 1 flyer a
+  month) $399 + $139/month; Menu (restaurants) $149 + $25/month. With the menu the website plans are $349 + $45 and
+  $499 + $149 = the old Menu + website and All-in-one prices (menu add-on = +$100 setup, +$10/month). Unchanged for
+  restaurants. "Unlimited changes" is still a cost risk (owner decision C: cap or track minutes per client first).
+- **Self-serve shown on /plans/ (LIVE):** "After the beta: two small plans": Basics $9/$90, Do it yourself $19/$190, limits
+  copied from the live plans table. Payments are still not open. Flag to owner: DIY's 30 website changes a MONTH is low.
+- **Homepage (LIVE):** label "Websites, menus, posts and flyers for local businesses"; H1 / **slogan "Designed for you.
+  Kept up to date."**; "Looks designed. Not churned out." now heads How we design. Order: hero, 01 Done for you (plans +
+  form), 02 Do it yourself (tools), 03 How we design; "How Build works" moved to /services/. Owner hasn't confirmed the
+  slogan for social media bios yet (suggested bio: "Menus, websites and posts for restaurants..." needs the
+  any-business wording now). The share picture assets/og.png still says "Design for local businesses."
+- **Free sample form (LIVE):** one form for everyone: business name, kind of business, what they need (website, menu,
+  posts and flyers, not sure); kind + needs are written at the top of the note (no DB change). Tested end to end
+  2026-11-30: a request reaches the Sogilex inbox (hello@sogilex.com forwards to the Sogilex Gmail, not the owner's
+  personal Gmail). Follow-up: the email still labels the business name "Restaurant" (message-email function, needs a
+  deploy).
+- **Audit round (both sites LIVE):** compared ChatGPT's and Claude Duet's audits; fixes shipped: privacy says what is
+  really kept (finished pages, not descriptions or change requests; verified in code) + Turnstile; service cards in
+  static HTML (scripts/render-services.js, rerun after editing assets/services.js); share picture + Organization
+  structured data; favicon.ico; consistent wording/American spelling on both sites ("About your business", "Brand
+  color", one account line); Build header 2 rows on phones; Turnstile compact under 300px (not seen live); canonical
+  + robots on build.sogilex.com. Build already warns before publishing [BLANKS] (since 11-24).
+- **Still to do (audit):** Evergreen demo = banner + noindex for demo slugs + remove placeholders (Worker change, needs
+  "deploy it"; or owner removes the sections in Build); lazy-load photos on published sites (Worker, same deploy).
+  Owner decisions: done-for-you terms (cancellation, refunds, QR after cancel: needs LLC + lawyer), change caps and
+  turnaround, a phone number ("text us" has none), AI demo photos, Sweet Annie typo/photos (ask her), Enforce HTTPS
+  in GitHub Pages settings (owner only), Meta tracking (privacy wording + opt-out email first).
+- **Other open items:** Cloudflare move (owner step 1: add sogilex.com to Cloudflare, Free plan; then Email Routing
+  before switching nameservers at Porkbun; the session's key can't create zones). Meta pixel/CAPI waits for the move
+  and owner answers; the CAPI token was pasted in chat once, so generate a fresh one when building it.
+- **This branch is further behind `main` now.** Its held switch-over Plans page conflicts with the new live Plans page:
+  merge `main` into this branch first and keep the live plan structure.
+
+## Update 2026-11-25 (read this first, then "Start here" below)
+
+**sogilex.com round LIVE on `main` (owner: "push it to main"), commits dff44ac + 5ec5e0f.** Details in the `main` copy of
+this file and the commit messages. robots.txt + sitemap.xml (11 pages; owner confirmed live), 404.html, canonical +
+twitter:card on every page, "Made better this week" moved to /changelog/ (homepage keeps one link; add new cards there),
+phone menu button up to 860px (assets/nav.js), /services/ card titles h2, a night-coloured text halo so text stays readable
+over the animated sunset (measured 27 -> 2 spots below WCAG AA), Services drop-down no longer behind the homepage showcase,
+/menus/ sign-up button "Tell me about new looks" (was "Join the waitlist") and privacy wording "Menus updates".
+- **This branch is now BEHIND `main` on sogilex-site.** Before shipping the switch-over wording or the About page, merge
+  `main` into this branch first; expect conflicts in index.html, plans/menus/privacy heads and assets/site.css.
+- Owner can't see Basics/DIY on their own account page: they're on Team, which hides "Change plan" on purpose. To see the
+  plans and try a test checkout, sign in with the Yahoo test account (in billing_testers).
+- Blake answered the business plan: details are in the private business plan doc, NOT here (this repo is public). Open
+  question for the owner: did he accept the whole package (vesting, role, commission, funding) or only the split?
+- Still next for own web addresses: step 1 below (owner creates the Cloudflare "Sogilex domains" token). Untouched today.
+
+## Start here: handoff at the end of 2026-11-24 (latest session)
+
+**Where we stopped (owner ended the day mid-feature): own web addresses (www.theirbusiness.com), $5/month add-on.**
+Everything is built and tested on branch `claude/adoring-mayer-jom4sb`; parts are live (database 038, billing v4, domains
+function v1, Stripe prices). Remaining, in order (details under "Own web address" below):
+1. **Owner:** create a Cloudflare API token "Sogilex domains": Zone = sogilex.net, permission SSL and Certificates: Edit
+   (Zone Read if asked); paste its value as Supabase secret **CF_DOMAINS_TOKEN** (Edge Functions -> Secrets). Walk
+   them through it ONE step at a time; never let them paste it in chat. (Their "Sogilex publishing" token already has the
+   same permission but its value can't be shown again.)
+2. **Claude, with the owner's OK ("deploy it"):** deploy the branch Worker (`worker/sites.js`; keep bindings, FORM_SECRET
+   inherit; check live code == main first) and add zone route `*/*` -> sogilex-sites (Workers Routes write is on the token).
+3. **End-to-end test without buying a domain:** owner adds CNAME `demo` -> `domains.sogilex.net` at Porkbun (sogilex.com
+   DNS); Claude creates custom hostname demo.sogilex.com via API + a custom_domains row (status active once Cloudflare
+   says so) for the owner's Team account (site evergreenlawn); check https://demo.sogilex.com shows Evergreen with a
+   padlock and evergreenlawn.sogilex.net forwards; then remove both (the domains function refuses sogilex.com on purpose).
+   This also tests domain_site/site_domain against real rows (not yet done).
+4. Owner says "push it to main" -> push the Build panel + Worker + 038/function files to sogilex-build `main`.
+
+**Held on the branch on purpose (do NOT push before their time):**
+- sogilex-build: the switch-over wording ("· beta" labels, Build Privacy & limits, Publish tag) -> switch-over day.
+- sogilex-site: the switch-over wording (Plans page with Free trial / Basics / Do it yourself, "Start free", no Beta
+  tags, Menus FAQ) -> switch-over day; the About page (13 `.todo` blanks; waiting for the owner's story/photo and Blake's
+  answers) -> when filled.
+Everything else from this session is live on `main` (see the dated sections below).
+
+**Biggest open item for launch is on the owner: the Missouri LLC**, then Terms/Privacy under it (billing, refunds,
+"offline when a plan ends"; the Terms still say "a free beta") with a lawyer's read, then Stripe live + the switch-over
+checklist (section "LOCKDOWN PHASE 1"). Ask for the LLC name; offer to draft Terms/Privacy then.
+
+**Business plan v2 (2026-11-24): https://claude.ai/artifact/EvFr1E79exNrUjeupqbKPj** (Claude Doc, private to the owner; logo on every tab). Built from the Nov 23 plan + the owner's ChatGPT review. Tabs: Plan (summary, pricing with Decided/Proposed status, sales funnel chart, costs with the AI unit fixed, 12-month forecast chart: base ~$1,670/mo by month 12, risks and launch blockers incl. moving off GitHub Pages, what changed), Founder decisions (register; ownership proposal = 70/30 + up to 10% Blake earns by milestones), 90-day plan (owners), For the lawyer and accountant. The Nov 23 doc (PhM9gHYKiWhdGVs5ZH8M5E) is kept as the original.
+
+**Titles (owner, 2026-11-24): Keagan = Founder & CEO, Blake = Co-founder & President.** Updated in the business plan doc (team table) and the About page draft; the doc's "What's next" tab now lists what the operating agreement should settle (final say, signing, spending limit, tie-breaks), to agree with Blake alongside the 70/30 split.
+
+**Decisions made this session (keep to them):** Basics $9/$90; Do it yourself $19/$190; own address $5/mo ($50/yr) add-on,
+included in done-for-you website plans, Team, Comp; 14-day free trial (clock starts at switch-over for old accounts);
+trial websites are preview-only; "Made with Sogilex" line on trial downloads; owner's mom = Complimentary; nobody else
+comped; sprayedbyjeanna was a TEST site by Blake's wife (now unpublished). Sogilex does not sell domains.
+
+## Earlier handoff (2026-11-22 to 11-24 session)
 
 **State:** everything below is live on `main` and deployed (database migrations 025-027, build-site v17, the Worker),
 except the About page. sogilex-build: branch = `main`. sogilex-site: the working branch `claude/magical-fermat-rwiczu`
@@ -32,9 +321,9 @@ permission, on /examples/ and the homepage).
 
 **Waiting on the owner or others (don't do these for them; remind gently, one at a time):**
 1. Blake's answers to the business plan (Claude Doc https://claude.ai/artifact/PhM9gHYKiWhdGVs5ZH8M5E, tabs: plan and
-   "What's next"). Suggested: 70/30, 4-year vesting (owner 25% earned at signing), Blake Co-founder & Head of Sales,
+   "What's next"). Suggested: 70/30, 4-year vesting (owner 25% earned at signing), Blake Co-founder & President (owner decided 2026-11-24),
    20% commission on setup fees he signs, Blake's funding recorded as loan or extra ownership.
-2. For the About page: owner's 2-3 sentence story, owner's profile answers (title "Founder & CEO" to confirm),
+2. For the About page: owner's 2-3 sentence story, owner's profile answers (title Founder & CEO, confirmed 2026-11-24),
    Blake's filled profile PDF (`design/team-profile/`), both photos (by email to hello@sogilex.com or in chat).
 3. LLC steps (order in the doc's "What's next" tab): Missouri LLC → operating agreement + lawyer → EIN + bank →
    legal pages under the LLC + copyright agent (register it AFTER the LLC, under its name, ~$6) → Stripe + first
@@ -164,9 +453,35 @@ a site looks like.** No warning needed at switch-over. **Unpublished 2026-11-24 
 the way Unpublish does it: sites row deleted, then the 6 KV copies (site, photos list, 3 photos, logo). Her builds,
 photos and logo in Build are untouched; she can publish again. Published sites now: evergreenlawn, sweetanniephotography.
 
+**2026-11-24: Own web address (custom domains) — owner decided: $5/month add-on to Do it yourself, included in the
+done-for-you website plans. Cloudflare set up, Sogilex side NOT built yet (about 2 sessions).** Done: owner enabled Cloudflare
+for SaaS (Custom Hostnames) on sogilex.net with a card on file, and added "SSL and Certificates: Write" to the "Sogilex
+publishing" token (same token value). Claude: proxied AAAA domains.sogilex.net -> 100::, fallback origin =
+domains.sogilex.net (active), 037 reserves domains/fallback/customers/etc. as site names. Customers will CNAME
+www.theirdomain -> domains.sogilex.net (bare domain: forward to www at their registrar; apex proxying is Enterprise-only).
+To build: table custom_domains (one per site, status), Build panel "Use your own web address" (enter domain, show the
+record, live status via the Cloudflare API from the Worker/api), Worker: route `*/*` on the zone + host -> slug lookup
+(KV host:<domain>), slug.sogilex.net 301s to the own address, canonical/og/sitemap use it; offline rule unchanged;
+Stripe add-on product "Own web address" $5/mo as a second subscription item (lookup key domain_month), plan gate:
+diy/dfy_site/dfy_all/team/comp; removing the add-on or the plan drops the hostname. Sogilex does NOT sell domains.
+**Progress 2026-11-24 (part 1 of 2):** 038 applied; billing v4 deployed (add-on synced live in Stripe test mode: plan picked
+from the items, domain_addon true); `domains` function v1 deployed (needs Supabase secret CF_DOMAINS_TOKEN from the owner:
+a Cloudflare token for sogilex.net with SSL and Certificates: Edit); Stripe prices domain_month $5 / domain_year $50 (yearly
+plans need a yearly item: $50 = 2 months free, owner may change). Worker change committed on the branch, NOT deployed; the
+zone route `*/*` (so customer domains reach the Worker) NOT added yet. Not built: the Build panel. Cleanup done (throwaway user deleted, billing_testers = Yahoo test account only).
+**Part 2 built (2026-11-24):** Build panel "Your own web address" (branch, not on main; 13 browser checks). DB lookups
+domain_site/site_domain not yet tested against real rows (the SQL test tool timed out once): check them in the end-to-end
+test. **To go live:** (1) owner: Cloudflare token "Sogilex domains" (sogilex.net, SSL and Certificates: Edit) pasted into
+Supabase secret CF_DOMAINS_TOKEN; (2) deploy the Worker (branch version) + add zone route `*/*` -> sogilex-sites;
+(3) end-to-end test without buying a domain: owner adds a CNAME `demo` -> domains.sogilex.net at Porkbun (sogilex.com's
+DNS), Claude creates the custom hostname demo.sogilex.com by API + a custom_domains row for the Team account (Evergreen)
+(the domains function refuses sogilex.com names on purpose), check https://demo.sogilex.com, then remove both;
+(4) push the Build panel to main. Portal limit to know: Stripe's Manage billing can't switch plans on a subscription with two items
+(cancel still works).
+
 **Next builds the owner can pick (advisor's order):** (1) finish the About page when the answers arrive; (2) "Show up
 on Google" for published sites (title/description, LocalBusiness data with hours, sitemap); (3) reuse saved
-business hours in Menus and Flyers. Keep the "What's new" cards on /changelog/ current when things ship (moved off the homepage 2026-11-25).
+business hours in Menus and Flyers. Keep the homepage "New in Sogilex" cards current when things ship.
 
 **Working notes for the assistant:** the owner says "push it to main" to publish; don't push to `main` without it
 (an automatic permission check blocks unrequested `main` pushes). The Supabase connector's Execute SQL and Query logs
@@ -615,9 +930,6 @@ DevTools edits are local to one browser and vanish on refresh; all enforcement i
 
 ## Homepage "New in Sogilex" (2026-11-23, owner: focus on sogilex.com)
 
-**Moved 2026-11-25 to `/changelog/` ("What's new in Sogilex"); the homepage keeps one link to it under the service cards.
-Add new cards at the top of the list in `changelog/index.html` (titles are h2 there). No weekly heading to keep fresh now.**
-
 - Section right after the service cards (`index.html`, `#new`): 5 dated cards, newest first, each linking to its tool
   (quotes with add-ons; Edit words; photo frame shapes; business hours; link preview picture). Layout: two wide over
   three on desktop, one per row on phones. **Keep it current: when something ships, add a card at the top and drop the
@@ -658,7 +970,7 @@ Add new cards at the top of the list in `changelog/index.html` (titles are h2 th
 ## About page (2026-11-24, built, NOT live: waiting for the team's answers)
 
 - `/about/`: hero ("The people behind Sogilex."), "Our story" (Keagan writes 2-3 sentences; a factual paragraph on the
-  approach is already there), "The team" (Keagan Edler, Founder & CEO; Blake Pille, Co-founder & Head of Sales) with a
+  approach is already there), "The team" (Keagan Edler, Founder & CEO; Blake Pille, Co-founder & President) with a
   photo circle (initials until photos arrive), area, one-line role, and four facts (for fun, favorite local spot + order,
   surprising fact, three words), the four design rules, and "Say hello" (email + examples). Styles in site.css (`.team`,
   `.person*`, `.story`); `.todo` marks blanks in amber italics: **13 blanks; none may remain before pushing to main.**

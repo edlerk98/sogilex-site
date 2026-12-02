@@ -180,7 +180,7 @@ img, svg { display: block; }
 .menu-card header { text-align: center; border-bottom: 1px solid #CDBFAE; padding-bottom: 20px; margin-bottom: 24px; }
 .menu-card .m-name { margin: 0; font-size: clamp(26px, 4vw, 34px); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; }
 .menu-card .m-tag { margin: 6px 0 0; font-style: italic; color: #6B5D52; }
-.menu-card h4 { margin: 0 0 12px; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #9A4A2E; font-weight: 600; }
+.menu-card h3 { margin: 0 0 12px; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #9A4A2E; font-weight: 600; }
 .menu-card section + section { margin-top: 26px; }
 .menu-card .item { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; margin-bottom: 14px; }
 .menu-card .i-name { font-size: 17px; font-weight: 600; }

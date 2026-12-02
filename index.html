@@ -22,6 +22,8 @@
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/scene.js" defer></script>
 <script src="/assets/services.js" defer></script>
+<!-- Phones: hide the full menu before first paint (no jump when nav.js adds the Menu button); if nav.js never runs, show the plain menu again. -->
+<script>document.documentElement.classList.add('nav-js');addEventListener('load',function(){if(!document.querySelector('.nav-btn'))document.documentElement.classList.remove('nav-js')});</script>
 <script src="/assets/nav.js" defer></script>
 <script src="assets/sample.js" defer></script>
 <script type="application/ld+json">
@@ -75,7 +77,7 @@
           <p class="lede">Your website, social posts and flyers (plus your menu, if you serve food), designed by us and changed whenever you need. Plans from $149 setup and $25 a month. No contracts.</p>
           <div class="actions" data-horizon>
             <a class="btn btn-primary" href="#sample-form">Get a free sample</a>
-            <a class="btn btn-ghost" href="#done-for-you">See plans</a>
+            <a class="btn btn-ghost" href="#done-for-you">See pricing</a>
           </div>
           <p class="hero-diy"><a href="#tools">Rather do it yourself? Try the free design tools →</a></p>
         </div>

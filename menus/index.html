@@ -20,6 +20,8 @@
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/scene.js" defer></script>
 <script src="/assets/services.js" defer></script>
+<!-- Phones: hide the full menu before first paint (no jump when nav.js adds the Menu button); if nav.js never runs, show the plain menu again. -->
+<script>document.documentElement.classList.add('nav-js');addEventListener('load',function(){if(!document.querySelector('.nav-btn'))document.documentElement.classList.remove('nav-js')});</script>
 <script src="/assets/nav.js" defer></script>
 <script src="/assets/waitlist.js" defer></script>
 </head>
@@ -82,13 +84,13 @@
                 <p class="m-tag">Neighborhood kitchen</p>
               </header>
               <section>
-                <h4>To start</h4>
+                <h3>To start</h3>
                 <div class="item"><span class="i-name">Charred carrots <small>V · GF</small></span><span class="i-price">9</span><span class="i-desc">whipped feta, hot honey, dill</span></div>
                 <div class="item"><span class="i-name">Crab toast</span><span class="i-price">14</span><span class="i-desc">brown butter, lemon, chives</span></div>
                 <div class="item"><span class="i-name">Garden soup <small>VG</small></span><span class="i-price">8</span><span class="i-desc">changes with the market</span></div>
               </section>
               <section>
-                <h4>Mains</h4>
+                <h3>Mains</h3>
                 <div class="item"><span class="i-name">Half chicken <small>GF</small></span><span class="i-price">24</span><span class="i-desc">salsa verde, crisp potatoes</span></div>
                 <div class="item"><span class="i-name">Mushroom ragù <small>V</small></span><span class="i-price">19</span><span class="i-desc">fresh pappardelle, parmesan</span></div>
                 <div class="item"><span class="i-name">Catch of the day</span><span class="i-price">Market</span><span class="i-desc">ask your server</span></div>

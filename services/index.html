@@ -20,6 +20,8 @@
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/scene.js" defer></script>
 <script src="/assets/services.js" defer></script>
+<!-- Phones: hide the full menu before first paint (no jump when nav.js adds the Menu button); if nav.js never runs, show the plain menu again. -->
+<script>document.documentElement.classList.add('nav-js');addEventListener('load',function(){if(!document.querySelector('.nav-btn'))document.documentElement.classList.remove('nav-js')});</script>
 <script src="/assets/nav.js" defer></script>
 </head>
 <body>
@@ -131,7 +133,7 @@
       <div class="wrap" style="align-items: flex-start">
         <h2 class="h2" id="cta-title">Rather we just do it?</h2>
         <p class="muted" style="margin: 0; max-width: 40rem; font-size: 17px">We'll design your website, posts and flyers (and your menu, if you serve food) and keep it all up to date. See the plans, or ask for a free sample.</p>
-        <a class="btn btn-primary" href="/#done-for-you">See plans and get a free sample</a>
+        <a class="btn btn-primary" href="/#done-for-you">See pricing and get a free sample</a>
       </div>
     </section>
   </main>

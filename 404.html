@@ -11,6 +11,8 @@
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/scene.js" defer></script>
 <script src="/assets/services.js" defer></script>
+<!-- Phones: hide the full menu before first paint (no jump when nav.js adds the Menu button); if nav.js never runs, show the plain menu again. -->
+<script>document.documentElement.classList.add('nav-js');addEventListener('load',function(){if(!document.querySelector('.nav-btn'))document.documentElement.classList.remove('nav-js')});</script>
 <script src="/assets/nav.js" defer></script>
 </head>
 <body>
@@ -50,7 +52,7 @@
           <p class="lede">The link may be old, or the address may have a typo.</p>
           <div class="actions">
             <a class="btn btn-primary" href="/">Go to the homepage</a>
-            <a class="btn btn-ghost" href="/plans/">See plans</a>
+            <a class="btn btn-ghost" href="/plans/">See pricing</a>
           </div>
         </div>
       </div>
