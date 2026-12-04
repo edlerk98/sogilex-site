@@ -17,6 +17,17 @@ This repo is public: no keys, user IDs or private details here.
   confidence levels); **simple, one-step-at-a-time walkthroughs** for anything the owner does by hand (they get
   overwhelmed by long lists); test before shipping; end each reply with one clear next step.
 
+## Update 2026-12-04 (read this first)
+
+- **Build preview link bug: FIXED on sogilex-build `claude/clever-bell-n6zlqh` (758d066), NOT live** (ships when the owner
+  says "push it to main"; main fast-forwards). Owner saw "Get a Free Quote" in the preview open Build inside the preview.
+  Cause: srcdoc frames resolve "#contact" against build.sogilex.com. New assets/preview-links.js (Websites preview, new-tab
+  preview, Shop's website preview): same-page links scroll; phone/email/outside links and forms stay put with a note.
+  Frames now sandbox="allow-same-origin" (never allow-scripts). Tested on Evergreen's live HTML: bug reproduced at 1280 and
+  390 before, 0 failures after; Build and Shop pages load with no errors. Not tested: inside a signed-in Build session.
+- TikTok for Business code email to hello@ (12-04): advised harmless (someone typed the address), don't share codes;
+  owner to decide whether to claim a Sogilex TikTok account.
+
 ## Update 2026-12-02, later session (read this first, then "end of session" below)
 
 **LIVE 2026-12-04 (owner: "push it to main"): sogilex-site main fast-forwarded to `claude/clever-bell-n6zlqh` (f03faa1).
