@@ -19,7 +19,7 @@ This repo is public: no keys, user IDs or private details here.
 
 ## Update 2026-12-04 (read this first)
 
-- **Build preview link bug: FIXED on sogilex-build `claude/clever-bell-n6zlqh` (758d066), NOT live** (ships when the owner
+- **Build preview link bug: LIVE 12-04 (owner: "push it to main"; sogilex-build main 758d066, 5 files identical live, Build + Shop load with no errors).** Was: (ships when the owner
   says "push it to main"; main fast-forwards). Owner saw "Get a Free Quote" in the preview open Build inside the preview.
   Cause: srcdoc frames resolve "#contact" against build.sogilex.com. New assets/preview-links.js (Websites preview, new-tab
   preview, Shop's website preview): same-page links scroll; phone/email/outside links and forms stay put with a note.
