@@ -19,6 +19,15 @@ This repo is public: no keys, user IDs or private details here.
 
 ## Update 2026-12-04 (read this first)
 
+- **Booking link: BUILT + TESTED, NOT LIVE** (sogilex-build `claude/clever-bell-n6zlqh`). Idea from Blake's wife (starting a
+  tanning business): owners paste their Booksy/Square/Vagaro/Squire/Calendly link; Sogilex takes no bookings itself
+  (advised against building a calendar: reminders, deposits, double-booking, support). To ship, any order is safe
+  (each part does nothing without the others): (1) apply supabase/043_booking_link.sql, (2) push Build to main,
+  (3) deploy worker/sites.js (keep bindings, FORM_SECRET inherit; check live Worker == main first). Tests: Worker 25/25
+  in Miniflare (no link = byte-identical output; in-page Book/Reserve/Schedule links retargeted; "Booking policy" not;
+  bad links ignored; escaping), database 15 checks rolled back on live (nothing left), Build box 30/30 at 1280/390.
+  Not covered: the phone call bar (site-specific; only if its buttons say Book...), /menu and /shop pages.
+
 - **Build preview link bug: LIVE 12-04 (owner: "push it to main"; sogilex-build main 758d066, 5 files identical live, Build + Shop load with no errors).** Was: (ships when the owner
   says "push it to main"; main fast-forwards). Owner saw "Get a Free Quote" in the preview open Build inside the preview.
   Cause: srcdoc frames resolve "#contact" against build.sogilex.com. New assets/preview-links.js (Websites preview, new-tab
