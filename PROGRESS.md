@@ -19,8 +19,10 @@ This repo is public: no keys, user IDs or private details here.
 
 ## Update 2026-12-02, later session (read this first, then "end of session" below)
 
-**New branch `claude/clever-bell-n6zlqh` (sogilex-site only) = `claude/focused-davinci-q32bw6` + these fixes. NOT live;
-ship when the owner says "push it to main" (fast-forward main to it; GitHub Pages publishes).** Its PROGRESS.md is this
+**LIVE 2026-12-04 (owner: "push it to main"): sogilex-site main fast-forwarded to `claude/clever-bell-n6zlqh` (f03faa1).
+Verified in production: 13 changed files identical live; phone layout shift 0.000-0.022 on all 12 pages (was 0.354 on
+home); Menu button works on all 12; axe clean on all sogilex.com pages; Lighthouse phone a11y 100. Phone perf scores
+were noisy (home 89 before, 76 after, one run each; blocking time from scene.js swings run to run): next perf item is scene.js.** Its PROGRESS.md is this
 newest copy. Ledger rows P1-03, P1-19, P1-20 updated there (design/remediation-ledger-2026-12-01.md).
 - "See plans" buttons -> "See pricing" (homepage, 404, services). The ledger's small leftover.
 - Accessibility (axe-core scan of live, 12 sogilex.com pages x 2 widths): 9 clean; fixed /menus/ heading order
