@@ -19,7 +19,11 @@ This repo is public: no keys, user IDs or private details here.
 
 ## Update 2026-12-04 (read this first)
 
-- **Booking link: BUILT + TESTED, NOT LIVE** (sogilex-build `claude/clever-bell-n6zlqh`). Idea from Blake's wife (starting a
+- **Booking link: LIVE 12-04** (owner: "push it to main and deploy it"): migration 043 applied; sogilex-build main 4953a72
+  (Build box live, files identical); Worker deployed (live == main, live was == 758d066 before; all 5 bindings inherited and
+  present). Verified: Evergreen and Cigars 101 pages byte-identical before/after (no links set yet); anon can call
+  site_booking but not set/my_booking_link (401). Not yet seen end to end with a real link: first real use = owner's test.
+  Was: Idea from Blake's wife (starting a
   tanning business): owners paste their Booksy/Square/Vagaro/Squire/Calendly link; Sogilex takes no bookings itself
   (advised against building a calendar: reminders, deposits, double-booking, support). To ship, any order is safe
   (each part does nothing without the others): (1) apply supabase/043_booking_link.sql, (2) push Build to main,
