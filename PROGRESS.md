@@ -22,9 +22,10 @@ This repo is public: no keys, user IDs or private details here.
 - **Phone checklist: 19/19 PASSED** (owner, Safari). P0-04 marked done in the ledger. Found one issue: on the Café &
   bakery starter the owner typed 4.50 on a nameless dish row and it never showed (nameless dishes aren't printed). Fix:
   "Add a dish name to show this dish on your menu." hint (sogilex-build `claude/clever-bell-n6zlqh` 8924a9a, 18 checks,
-  NOT live: ships on "push it to main"). Checklist step 13 reworded. Test account edlerk98+phonetest@gmail.com still
-  exists with its data (2 builds, 1 flyer, 1 menu, 1 shop draft, 1 quote/invoice, 2 photos, 4 stored files); delete
-  only when the owner says so. Nothing of it is online.
+  live on build.sogilex.com since 12-11, files match main). Checklist step 13 reworded. The phone test account was
+  deleted 12-11 at the owner's request (account gone, 0 rows left, nothing online, no R2 shop photos). Its 4 photo files
+  in storage bucket site-photos (folder named after the old account id) can't be deleted by SQL; owner deletes them in
+  the Supabase dashboard (Storage > site-photos). Check they're gone next session.
 - **AI key rotated 12-11:** both old Claude Console keys "sogilex-build" expire 2026-12-17/18 (30-day keys). New key
   "sogilex-ai-2026-12" (workspace sogilex-build, expiry Never) saved as Supabase secret ANTHROPIC_API_KEY at 02:11 UTC;
   first build after it at 02:14 succeeded. Owner to delete the unused Organization-scope key; the old used one just expires.
