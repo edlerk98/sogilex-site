@@ -42,8 +42,9 @@ Each step says what you should see. If something doesn't match, take a **screens
 
 ## E. Menu (1 minute)
 
-13. Menu → **Menus** → **Café & bakery**. Change one price to **4.50**.
-    ✅ The menu on the page shows **$4.50** (or 4.50, depending on the currency setting).
+13. Menu → **Menus** → **Café & bakery**. In the first empty dish row, type the dish name **Blueberry muffin** and the price **4.50**.
+    ✅ The menu on the page shows **Blueberry muffin** with **$4.50** (or 4.50, depending on the currency setting).
+    (Fixed 12-11: it used to say "change one price", but the starter has no dishes or prices yet.)
 14. Tap **Print or save PDF**.
     ✅ The phone's print/PDF screen opens with the menu on one page.
 
