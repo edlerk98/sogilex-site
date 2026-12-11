@@ -17,6 +17,19 @@ This repo is public: no keys, user IDs or private details here.
   confidence levels); **simple, one-step-at-a-time walkthroughs** for anything the owner does by hand (they get
   overwhelmed by long lists); test before shipping; end each reply with one clear next step.
 
+## Update 2026-12-11 (read this first)
+
+- **Phone checklist: 19/19 PASSED** (owner, Safari). P0-04 marked done in the ledger. Found one issue: on the Café &
+  bakery starter the owner typed 4.50 on a nameless dish row and it never showed (nameless dishes aren't printed). Fix:
+  "Add a dish name to show this dish on your menu." hint (sogilex-build `claude/clever-bell-n6zlqh` 8924a9a, 18 checks,
+  NOT live: ships on "push it to main"). Checklist step 13 reworded. Test account edlerk98+phonetest@gmail.com still
+  exists with its data (2 builds, 1 flyer, 1 menu, 1 shop draft, 1 quote/invoice, 2 photos, 4 stored files); delete
+  only when the owner says so. Nothing of it is online.
+- **AI key rotated 12-11:** both old Claude Console keys "sogilex-build" expire 2026-12-17/18 (30-day keys). New key
+  "sogilex-ai-2026-12" (workspace sogilex-build, expiry Never) saved as Supabase secret ANTHROPIC_API_KEY at 02:11 UTC;
+  first build after it at 02:14 succeeded. Owner to delete the unused Organization-scope key; the old used one just expires.
+- Cloudflare "Sogilex publishing" token expires 2027-11-19: renew before then or Worker deploys stop.
+
 ## Update 2026-12-04 (read this first)
 
 - **Booking link: LIVE 12-04** (owner: "push it to main and deploy it"): migration 043 applied; sogilex-build main 4953a72
