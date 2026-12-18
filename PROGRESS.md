@@ -20,8 +20,11 @@ This repo is public: no keys, user IDs or private details here.
 ## Cloudflare move: paused at step 2 (read this first)
 
 Plan: `design/cloudflare-move-plan-2026-12-11.md` (why: GitHub Pages bans hosting a paid service like build.sogilex.com).
-- Step 1 DONE on branch `claude/clever-bell-n6zlqh` in both repos, NOT on main: Build 404.html (+ `.nf-actions` in
+- Step 1 DONE and now ON MAIN in both repos (site 57d55fd, build a0141d0): Build 404.html (+ `.nf-actions` in
   build.css), `_headers` in both repos (Build leaves camera allowed). Card "03 Publish" fix IS live on main (23f3292).
+- Checked 12-18: the session can't see whether step 2 happened. The Cloudflare key gets "Authentication error" on the
+  Pages API, and `*.pages.dev` is not in the Sogilex environment's allowed hosts. For step 3, once the owner reports the
+  two trial addresses, add exactly those hosts to the environment (names may get a suffix if taken).
 - Next: owner step 2, creating the two Cloudflare Pages projects from Git. Walkthrough stopped at "click Create, send a
   screenshot". Pages makes branch previews, so step 1 can be tested there before it goes to main.
 - **Payment link LIVE 12-18** (sogilex-build main e6c4c8a; Worker deployed, live == main, 5 bindings kept).
