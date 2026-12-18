@@ -24,7 +24,7 @@ Plan: `design/cloudflare-move-plan-2026-12-11.md` (why: GitHub Pages bans hostin
   build.css), `_headers` in both repos (Build leaves camera allowed). Card "03 Publish" fix IS live on main (23f3292).
 - Next: owner step 2, creating the two Cloudflare Pages projects from Git. Walkthrough stopped at "click Create, send a
   screenshot". Pages makes branch previews, so step 1 can be tested there before it goes to main.
-- **Payment link BUILT 12-18** (sogilex-build branch e6c4c8a, NOT live: needs "push it to main" + "deploy it").
+- **Payment link LIVE 12-18** (sogilex-build main e6c4c8a; Worker deployed, live == main, 5 bindings kept).
   Migration 044 applied (brand_kits.pay_url, my_pay_link/set_pay_link/site_pay; set_pay_link also copies it into
   inv_profile.data.payUrl so sent invoices keep it). assets/paylink.js (SogilexPay: clean, app, shown, forAmount).
   Build: "Payment link" box under Booking link. Invoices: field in business details + "Pay online" section with QR
@@ -32,7 +32,7 @@ Plan: `design/cloudflare-move-plan-2026-12-11.md` (why: GitHub Pages bans hostin
   Cash App links carry the amount; Stripe/Square say "Enter $X and invoice number". Worker: "Pay" in the menu bar,
   site's own "Pay now"/"Make a payment"/"Pay your invoice" links retargeted (whole-text match). Tests: DB (rolled
   back) all pass, Worker 31/31 (byte-identical with no link), helper 21/21, Invoices 39/39, Build box 32/32.
-  Pushing main also ships the Cloudflare step-1 files (Build 404.html, _headers: ignored by GitHub Pages).
+  The Cloudflare step-1 files shipped with it (Build 404.html now live, returns 404; _headers ignored by GitHub Pages).
   Owner's mom (photography, Venmo) is the first user: have her test a real Venmo link on her phone.
 
 ## Update 2026-12-11 (read this first)
