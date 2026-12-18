@@ -17,6 +17,15 @@ This repo is public: no keys, user IDs or private details here.
   confidence levels); **simple, one-step-at-a-time walkthroughs** for anything the owner does by hand (they get
   overwhelmed by long lists); test before shipping; end each reply with one clear next step.
 
+## Cloudflare move: paused at step 2 (read this first)
+
+Plan: `design/cloudflare-move-plan-2026-12-11.md` (why: GitHub Pages bans hosting a paid service like build.sogilex.com).
+- Step 1 DONE on branch `claude/clever-bell-n6zlqh` in both repos, NOT on main: Build 404.html (+ `.nf-actions` in
+  build.css), `_headers` in both repos (Build leaves camera allowed). Card "03 Publish" fix IS live on main (23f3292).
+- Next: owner step 2, creating the two Cloudflare Pages projects from Git. Walkthrough stopped at "click Create, send a
+  screenshot". Pages makes branch previews, so step 1 can be tested there before it goes to main.
+- Payment links idea raised 12-18 (see chat); not built.
+
 ## Update 2026-12-11 (read this first)
 
 - **Phone checklist: 19/19 PASSED** (owner, Safari). P0-04 marked done in the ledger. Found one issue: on the Café &
