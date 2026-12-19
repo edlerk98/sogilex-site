@@ -38,6 +38,16 @@ Plan: `design/cloudflare-move-plan-2026-12-11.md` (why: GitHub Pages bans hostin
   The Cloudflare step-1 files shipped with it (Build 404.html now live, returns 404; _headers ignored by GitHub Pages).
   Owner's mom (photography, Venmo) is the first user: have her test a real Venmo link on her phone.
 
+## Update 2026-12-19: accounts secured; repos moving to a GitHub organization
+
+- Owner secured their accounts 12-19 (details deliberately kept out of this public repo; ask the owner if needed).
+  Sign in to Cloudflare in a normal browser window: a private window fails its human check.
+- Owner chose to move the repos into a GitHub organization BEFORE Cloudflare step 2 (moving after would likely mean
+  recreating the Pages projects). Nothing in the code depends on the github.com/edlerk98 address; GitHub Pages
+  settings (custom domains) move with each repo. After the move: install the Claude GitHub App on the organization,
+  re-add the repos to the Sogilex environment, then check sogilex.com and build.sogilex.com still load.
+  savepoint-atlas (atlas.sogilex.com, the "closed" page) stays in the personal account for now.
+
 ## Update 2026-12-19: Posts "This or that" (LIVE 12-19)
 
 **LIVE 12-19** (owner: "push it to main"): sogilex-build main cb603c0, 5 files identical live, same 31 checks pass against
