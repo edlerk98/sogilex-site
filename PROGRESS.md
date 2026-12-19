@@ -40,7 +40,7 @@ Plan: `design/cloudflare-move-plan-2026-12-11.md` (why: GitHub Pages bans hostin
 
 ## Update 2026-12-19: Posts "This or that" (built, NOT live)
 
-Owner asked after seeing his mom's Facebook "This or That? Photo Edition" post. sogilex-build branch
+Owner asked after seeing their mom's Facebook "This or That? Photo Edition" post. sogilex-build branch
 `claude/stoic-newton-pad6v5` (commit after e6c4c8a): new Posts kind "This or that": up to 8 pairs in two columns
 ("or" between, thin line under each row), headline/sub/call to action kept, offer/when/where/details hidden. New font
 "Handwritten" (Caveat 600/700, OFL, assets/fonts) for Flyers and Posts, embedded in Save image (its @font-face sits
@@ -50,7 +50,7 @@ NOT deployed: until then the live v1 treats it as a generic post and sees only t
 Tests (Playwright, stand-in account, files served from disk): 31/31 real checks at 1280 and 390 (the only "error" was
 the Turnstile script the test blocks): her 7 pairs fit square and story in Handwritten, Modern, Bold, Script; 8 max;
 remove works; saved; Save image PNG; other kinds show no pairs. To ship: owner says "push it to main" (fast-forward);
-optionally deploy write-caption. Then have his mom remake her post with it.
+optionally deploy write-caption. Then have the owner's mom remake her post with it.
 
 ## Update 2026-12-11 (read this first)
 
