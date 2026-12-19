@@ -25,7 +25,18 @@ Plan: `design/cloudflare-move-plan-2026-12-11.md` (why: GitHub Pages bans hostin
 - Checked 12-18: the session can't see whether step 2 happened. The Cloudflare key gets "Authentication error" on the
   Pages API, and `*.pages.dev` is not in the Sogilex environment's allowed hosts. For step 3, once the owner reports the
   two trial addresses, add exactly those hosts to the environment (names may get a suffix if taken).
-- Next: owner step 2, creating the two Cloudflare Pages projects from Git. Walkthrough stopped at "click Create, send a
+- **Steps 2 and 3 DONE 12-19.** Pages projects `sogilex-site` (sogilex-site.pages.dev) and `sogilex-build`
+  (sogilex-build.pages.dev), from github.com/sogilex/..., branch main, no framework, no build command, output = repo
+  root. The Cloudflare Pages GitHub app is installed on the sogilex organization, those 2 repos only. Both pages.dev
+  hosts added to the Sogilex environment. Test results: every file byte-identical live vs trial (site 70, build 126);
+  the only differences are Pages forwarding `x.html` / `x/index.html` to the clean address (308) and `/plans` -> `/plans/`
+  as 308 instead of 301. 404s identical. _headers applied on both (Build's payment=() is harmless: checkout goes to
+  Stripe's own page). 44 page views (all pages, 1280 + 390) behave identically: same height, no sideways scroll, same
+  errors (only the signed-out my_plan 401, on both). axe/Lighthouse not rerun: bytes identical. The sogilex.net
+  Worker routes (incl. `*/*`) belong to that zone only, so they won't catch sogilex.com.
+  DON'T click "Add custom domain" until step 5. Next: owner step 4 (add sogilex.com to Cloudflare; compare DNS lists
+  BEFORE changing nameservers; GitHub Pages records must stay "DNS only" (grey cloud) until step 5).
+- Was: owner step 2, creating the two Cloudflare Pages projects from Git. Walkthrough stopped at "click Create, send a
   screenshot". Pages makes branch previews, so step 1 can be tested there before it goes to main.
 - **Payment link LIVE 12-18** (sogilex-build main e6c4c8a; Worker deployed, live == main, 5 bindings kept).
   Migration 044 applied (brand_kits.pay_url, my_pay_link/set_pay_link/site_pay; set_pay_link also copies it into
