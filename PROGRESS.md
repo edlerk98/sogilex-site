@@ -38,9 +38,10 @@ Plan: `design/cloudflare-move-plan-2026-12-11.md` (why: GitHub Pages bans hostin
   The Cloudflare step-1 files shipped with it (Build 404.html now live, returns 404; _headers ignored by GitHub Pages).
   Owner's mom (photography, Venmo) is the first user: have her test a real Venmo link on her phone.
 
-## Update 2026-12-19: Posts "This or that" (built, NOT live)
+## Update 2026-12-19: Posts "This or that" (LIVE 12-19)
 
-Owner asked after seeing their mom's Facebook "This or That? Photo Edition" post. sogilex-build branch
+**LIVE 12-19** (owner: "push it to main"): sogilex-build main cb603c0, 5 files identical live, same 31 checks pass against
+the live site. write-caption still NOT deployed. Owner asked after seeing their mom's Facebook "This or That? Photo Edition" post. sogilex-build branch
 `claude/stoic-newton-pad6v5` (commit after e6c4c8a): new Posts kind "This or that": up to 8 pairs in two columns
 ("or" between, thin line under each row), headline/sub/call to action kept, offer/when/where/details hidden. New font
 "Handwritten" (Caveat 600/700, OFL, assets/fonts) for Flyers and Posts, embedded in Save image (its @font-face sits
