@@ -41,7 +41,7 @@ Plan: `design/cloudflare-move-plan-2026-12-11.md` (why: GitHub Pages bans hostin
 ## Update 2026-12-19: Posts "This or that" (LIVE 12-19)
 
 **LIVE 12-19** (owner: "push it to main"): sogilex-build main cb603c0, 5 files identical live, same 31 checks pass against
-the live site. write-caption still NOT deployed. Owner asked after seeing their mom's Facebook "This or That? Photo Edition" post. sogilex-build branch
+the live site. **write-caption deployed 12-19 as version 5** (was 4 == repo before cb603c0; verify_jwt on; boots, OPTIONS 204, no sign-in 401; a real caption not yet tried: needs a real sign-in). Owner asked after seeing their mom's Facebook "This or That? Photo Edition" post. sogilex-build branch
 `claude/stoic-newton-pad6v5` (commit after e6c4c8a): new Posts kind "This or that": up to 8 pairs in two columns
 ("or" between, thin line under each row), headline/sub/call to action kept, offer/when/where/details hidden. New font
 "Handwritten" (Caveat 600/700, OFL, assets/fonts) for Flyers and Posts, embedded in Save image (its @font-face sits
