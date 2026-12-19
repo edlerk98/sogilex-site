@@ -1,23 +1,40 @@
 # Sogilex: where things stand
 
-Last updated 2026-12-02 (later). **A new session should read this file first.**
+Last updated 2026-12-19 (end of session). **A new session should read this file first.**
 This repo is public: no keys, user IDs or private details here.
 
 ## How to start the next session
 
 - Start a cloud session on the **"Sogilex"** environment (it holds the Cloudflare key; a session started on
-  Default can move to it with one approval) with both repos:
-  `edlerk98/sogilex-site`, `edlerk98/sogilex-build` (`edlerk98/savepoint-atlas` only serves the "closed" page now; not needed).
-- Tell it: *"Read PROGRESS.md in sogilex-site on branch `claude/adoring-mayer-jom4sb` (start with "Start here"), then
-  continue."* That branch (in BOTH repos) holds work deliberately not on `main` yet (listed below); its copy of this file is
-  the newest.
+  Default can move to it with one approval) with both repos. **Since 12-19 they live in the GitHub organization
+  `sogilex`: `sogilex/sogilex-site`, `sogilex/sogilex-build`.** The old `edlerk98/...` addresses forward, so sessions
+  using them still work (pushes included), but the owner should replace them in the environment's Repositories
+  settings. Never create a new `sogilex-site`/`sogilex-build` repo in the personal account: that breaks the forwarding.
+  (`edlerk98/savepoint-atlas` only serves the "closed" page; not needed.)
+- Tell it: *"Read PROGRESS.md in sogilex-site on main (start with the top "read this first" sections), then
+  continue."* `main` == live in both repos; this file on main is the newest.
 - The environment also holds the Stripe TEST key (network secret for api.stripe.com). Supabase secrets: STRIPE_SECRET_KEY
   (test key), and CF_DOMAINS_TOKEN still to be added by the owner.
 - Working style the owner asked for: be an advisor, not a yes-man (say when they're wrong and why, give
   confidence levels); **simple, one-step-at-a-time walkthroughs** for anything the owner does by hand (they get
   overwhelmed by long lists); test before shipping; end each reply with one clear next step.
 
-## Cloudflare move: paused at step 2 (read this first)
+## End of session 2026-12-19 (read this first)
+
+**Next step: Cloudflare move step 4** (owner, 15-20 uninterrupted minutes; plan in
+`design/cloudflare-move-plan-2026-12-11.md`): Cloudflare -> Add a domain -> sogilex.com -> Free. STOP at the imported
+DNS list: owner sends screenshots of Cloudflare's list AND Porkbun's full DNS list; compare line by line (above all the
+Resend records under mail.sogilex.com, or sign-in emails stop). GitHub Pages records stay "DNS only" (grey cloud) until
+step 5. Set up Email Routing for hello@ BEFORE changing the nameservers at Porkbun. Walk through it one screen at a time.
+Done this session (all live, details in the sections below): Posts "This or that" + Handwritten font + write-caption v5
+(owner tested a real caption); accounts secured (details kept out of this public repo); repos moved to the `sogilex`
+GitHub organization; Cloudflare steps 2 and 3 (Pages projects + full comparison: identical).
+Open: owner's mom to try "This or that" and a real Venmo payment link on her phone. Owner is unsure about the name
+"Sogilex" (undecided, personal reasons; don't press). Advice given: it doesn't block step 4; set a decision date;
+test whether people can spell it after hearing it once. GitHub organization is owned by the personal account (switch
+to the business once the LLC exists).
+
+## Cloudflare move: steps 2-3 done, next is step 4 (read this first)
 
 Plan: `design/cloudflare-move-plan-2026-12-11.md` (why: GitHub Pages bans hosting a paid service like build.sogilex.com).
 - Step 1 DONE and now ON MAIN in both repos (site 57d55fd, build a0141d0): Build 404.html (+ `.nf-actions` in
