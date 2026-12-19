@@ -38,7 +38,7 @@ Plan: `design/cloudflare-move-plan-2026-12-11.md` (why: GitHub Pages bans hostin
   The Cloudflare step-1 files shipped with it (Build 404.html now live, returns 404; _headers ignored by GitHub Pages).
   Owner's mom (photography, Venmo) is the first user: have her test a real Venmo link on her phone.
 
-## Update 2026-12-19: accounts secured; repos moving to a GitHub organization
+## Update 2026-12-19: accounts secured; repos MOVED to the GitHub organization `sogilex`
 
 - Owner secured their accounts 12-19 (details deliberately kept out of this public repo; ask the owner if needed).
   Sign in to Cloudflare in a normal browser window: a private window fails its human check.
@@ -47,6 +47,10 @@ Plan: `design/cloudflare-move-plan-2026-12-11.md` (why: GitHub Pages bans hostin
   settings (custom domains) move with each repo. After the move: install the Claude GitHub App on the organization,
   re-add the repos to the Sogilex environment, then check sogilex.com and build.sogilex.com still load.
   savepoint-atlas (atlas.sogilex.com, the "closed" page) stays in the personal account for now.
+- DONE 12-19: sogilex-site and sogilex-build now live at github.com/sogilex/... (organization owned by the owner's
+  personal account, contact sogilexhq@gmail.com, not yet a business: switch once the LLC exists). Both sites were
+  byte-identical before/after the move. Old edlerk98/... addresses forward. Still to do: Claude GitHub App on the
+  organization and the repos in the Sogilex environment, so new sessions can see sogilex/...
 
 ## Update 2026-12-19: Posts "This or that" (LIVE 12-19)
 
